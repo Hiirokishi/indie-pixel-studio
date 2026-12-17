@@ -36,5 +36,7 @@ Three zero-dependency, 100% offline procedural pixel-art tools built for indie g
 
 ---
 
-## Godot 4 Helper Script
-Drop your exported PNGs + `.tres` resources into `res://` and use [`godot4-helpers/pixel_pipeline_import.gd`](godot4-helpers/pixel_pipeline_import.gd) (`Ctrl+Shift+X` in Godot's Script Editor) to instantiate nearest-neighbor `AnimatedSprite2D`, `Sprite2D`, and `TileMapLayer` nodes immediately.
+## Godot 4 Editor Plugin (`addons/indie_pixel_studio`)
+Install `addons/indie_pixel_studio/` into your Godot 4 project and enable **Indie Pixel Studio** under **Project → Project Settings → Plugins**. It adds a **Pixel Studio** bottom dock with 1-click buttons to spawn the included CC0 sample `AnimatedSprite2D` (`SpriteFrames`), normal-mapped `Sprite2D` (`CanvasTexture`), and 47-tile `TileMapLayer` (`TileSet`), plus quick links to launch all 3 free browser generators.
+
+You can also use [`godot4-helpers/pixel_pipeline_import.gd`](godot4-helpers/pixel_pipeline_import.gd) (`Ctrl+Shift+X` in Godot's Script Editor) or grab the **[86-File Free CC0 Starter Pack on itch.io](https://hiirokishi.itch.io/free-pixel-vfx-normals-tileset-pack)**.
