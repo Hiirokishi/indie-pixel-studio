@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indie Pixel Studio — Procedural Pixel-Art Dev Tools</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">ZERO-DEPENDENCY • 100% OFFLINE • GODOT 4 &amp; TILED READY</div>
+      <h1>Indie Pixel Studio</h1>
+      <p class="hero-sub">
+        Three fast, deterministic pixel-art generator studios built for indie game developers:
+        procedural VFX sprite sheets, beveled 2D normal maps, and seamless 47-tile Blob autotilesets.
+        Zero generative AI, zero accounts—try all three free right in your browser.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-bundle" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">
+          Get All 3 Pro Tools — $14.99 Bundle (Save 37%)
+        </a>
+        <a class="btn btn-sale" href="https://itch.io/s/240476/winter-launch-sale" target="_blank" rel="noopener">
+          25% Winter Sale ($5.99 Each)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tools-grid">
+      <!-- Tool 1: PixelFX Forge -->
+      <article class="tool-card">
+        <div class="card-media">
+          <img src="assets/pixelfx_showcase.gif" alt="PixelFX Forge animated VFX showcase" />
+        </div>
+        <div class="card-body">
+          <div class="card-tag tag-amber">VFX SPRITE SHEETS</div>
+          <h2>PixelFX Forge</h2>
+          <p>
+            16 procedural pixel-art VFX generators (explosions, sword slashes, lightning, seamless looping portals,
+            campfires, frost shatters, dust) with 4×4 Bayer dithering, 1px outlines, and 14 indie palettes.
+          </p>
+          <ul>
+            <li>PNG Sheet (Strip/Grid), Transparent GIF89a, Frames ZIP</li>
+            <li>1-click Godot 4 <code>SpriteFrames</code> (<code>.tres</code>) &amp; Atlas JSON</li>
+            <li>4-Seed Batch Pack export in Pro</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-demo" href="demos/pixelfx-forge/index.html" target="_blank" rel="noopener">Launch Free Demo</a>
+            <a class="btn btn-pro" href="https://hiirokishi.itch.io/pixelfx-forge" target="_blank" rel="noopener">Get Pro ($5.99)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 2: SpriteLume -->
+      <article class="tool-card">
+        <div class="card-media">
+          <img src="assets/spritelume_showcase.gif" alt="SpriteLume normal map and lighting showcase" />
+        </div>
+        <div class="card-body">
+          <div class="card-tag tag-cyan">2D NORMAL MAPS &amp; LIGHTING</div>
+          <h2>SpriteLume</h2>
+          <p>
+            Turn flat 2D sprites and tiles into beveled Normal (<code>_n.png</code>), Height (<code>_h.png</code>),
+            and Specular (<code>_s.png</code>) maps with a live draggable 3-light Blinn-Phong studio.
+          </p>
+          <ul>
+            <li>Distance-field bevels + cel-shading bands + 4/6/8-step normals</li>
+            <li>Upload PNG/WebP or slice sprite sheets up to 512×512 in Pro</li>
+            <li>Orbiting Light GIF + Godot 4 <code>CanvasTexture</code> (<code>.tres</code>)</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-demo" href="demos/spritelume/index.html" target="_blank" rel="noopener">Launch Free Demo</a>
+            <a class="btn btn-pro" href="https://hiirokishi.itch.io/spritelume" target="_blank" rel="noopener">Get Pro ($5.99)</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tool 3: AutoTile Forge -->
+      <article class="tool-card">
+        <div class="card-media">
+          <img src="assets/autotile_showcase.gif" alt="AutoTile Forge 47-tile Blob showcase" />
+        </div>
+        <div class="card-body">
+          <div class="card-tag tag-emerald">47-TILE BLOB AUTOTILESETS</div>
+          <h2>AutoTile Forge</h2>
+          <p>
+            Generate seamless 47-tile Blob (12×4) and 16-tile Wang (4×4) pixel tilesets across 8 procedural biomes
+            and test every outer corner and concave notch live on a 16×10 paintable grid.
+          </p>
+          <ul>
+            <li>16×16, 24×24 &amp; 32×32 tiles with corner radius, cap &amp; Bayer dither</li>
+            <li>Godot 4 <code>TileSet</code> (<code>.tres</code>) with all 47 peering bits pre-mapped</li>
+            <li>Tiled Editor (<code>.tsx</code>) mixed WangSet XML + Pack ZIP</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-demo" href="demos/autotile-forge/index.html" target="_blank" rel="noopener">Launch Free Demo</a>
+            <a class="btn btn-pro" href="https://hiirokishi.itch.io/autotile-forge" target="_blank" rel="noopener">Get Pro ($5.99)</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="godot-box">
+      <div>
+        <h3>Godot 4 Zero-Friction Pipeline</h3>
+        <p>
+          Every Pro export generates native Godot 4 <code>.tres</code> resources (<code>SpriteFrames</code>,
+          <code>CanvasTexture</code>, and <code>TileSet</code> with all 47 terrain peering bits). Drop the PNG +
+          <code>.tres</code> into <code>res://</code>, or use our MIT-licensed helper script
+          <a href="godot4-helpers/pixel_pipeline_import.gd" target="_blank" rel="noopener"><code>pixel_pipeline_import.gd</code></a>
+          to spawn nodes in one click.
+        </p>
+      </div>
+      <pre><code># Drop exported files into res:// and instantiate directly in Godot 4:
+var vfx := AnimatedSprite2D.new()
+vfx.sprite_frames = load("res://explosion_32px_s4201.tres")
+vfx.play("explosion_32px_s4201")</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Indie Pixel Studio • Free browser demos hosted on GitHub Pages • Pro offline editions on <a href="https://hiirokishi.itch.io/" target="_blank" rel="noopener">itch.io</a></span>
+    </div>
+  </footer>
+</body>
+</html>

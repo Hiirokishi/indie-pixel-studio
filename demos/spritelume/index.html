@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpriteLume — 2D Pixel-Art Normal Map &amp; Lighting Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">
+            <span>SpriteLume</span>
+            <span id="edition-badge" class="badge badge-pro">PRO</span>
+          </div>
+          <div class="brand-sub">2D Pixel-Art Normal Map &amp; Multi-Light Studio</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="status-pill" id="status-pill">Ready</div>
+        <button id="btn-upgrade-top" class="btn btn-accent hidden" type="button">
+          Unlock Pro Edition
+        </button>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <!-- Left: Upload + Built-In Samples + Sheet Slicing -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <h2>Sprite Source</h2>
+          <span class="panel-count" id="sprite-dims">32x32</span>
+        </div>
+
+        <div class="panel-left-scroll">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept="image/png,image/webp,image/gif" class="hidden" />
+            <div class="dz-title">Drop or Upload PNG</div>
+            <div class="dz-sub" id="dz-sub">Any pixel sprite or sheet</div>
+          </label>
+
+          <div class="section-label">Sample Sprites</div>
+          <div id="sample-list" class="sample-list"></div>
+
+          <div class="sheet-box">
+            <div class="section-label">Sprite Sheet Grid</div>
+            <div class="control-grid-2">
+              <div class="field">
+                <label for="sheet-cols">Cols</label>
+                <input id="sheet-cols" type="number" min="1" max="32" value="1" />
+              </div>
+              <div class="field">
+                <label for="sheet-rows">Rows</label>
+                <input id="sheet-rows" type="number" min="1" max="32" value="1" />
+              </div>
+            </div>
+            <div class="sheet-anim-row">
+              <button id="btn-sheet-prev" class="btn btn-xs" type="button">&lt;</button>
+              <span id="sheet-frame-lbl" class="mono-val">Frame 1/1</span>
+              <button id="btn-sheet-next" class="btn btn-xs" type="button">&gt;</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive Lit Viewport -->
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <select id="view-mode" class="select-sm" title="Viewport Mode">
+              <option value="lit" selected>Lit Preview</option>
+              <option value="normal">Normal Map (_n)</option>
+              <option value="height">Height Map (_h)</option>
+              <option value="specular">Specular (_s)</option>
+              <option value="split">Split: Lit | Normal</option>
+              <option value="quad">4-Up Quad View</option>
+            </select>
+            <button id="btn-orbit" class="btn btn-icon active-toggle" type="button">Orbit Light: ON</button>
+            <label class="toggle-chip">
+              <input id="opt-handles" type="checkbox" checked />
+              <span>Handles</span>
+            </label>
+          </div>
+
+          <div class="toolbar-group">
+            <label class="inline-label" for="bg-mode">BG</label>
+            <select id="bg-mode" class="select-sm">
+              <option value="dark" selected>Dark Studio</option>
+              <option value="dungeon">Dungeon Stone</option>
+              <option value="checker">Checker</option>
+            </select>
+            <label class="inline-label" for="zoom-range">Zoom</label>
+            <input id="zoom-range" type="range" min="2" max="12" step="1" value="8" />
+            <span id="zoom-val" class="mono-val">8x</span>
+          </div>
+        </div>
+
+        <div class="stage-viewport bg-dark" id="stage-viewport">
+          <canvas id="stage-canvas" width="256" height="256"></canvas>
+          <div class="stage-hint">Drag light bulbs directly on canvas • Toggle Orbit for live preview</div>
+        </div>
+      </section>
+
+      <!-- Right: Normal Synthesis, Lights & Exports -->
+      <aside class="panel panel-right">
+        <div class="panel-scroll">
+          <section class="control-section">
+            <h3>Normal &amp; Bevel Synthesis</h3>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-strength">Normal Strength</label><span id="val-strength" class="mono-val">3.2</span></div>
+              <input id="cfg-strength" type="range" min="0.5" max="8.0" step="0.1" value="3.2" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-bevel">Bevel Width (px)</label><span id="val-bevel" class="mono-val">7</span></div>
+              <input id="cfg-bevel" type="range" min="1" max="20" step="1" value="7" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-detail">Surface Detail</label><span id="val-detail" class="mono-val">0.45</span></div>
+              <input id="cfg-detail" type="range" min="0" max="1.0" step="0.05" value="0.45" />
+            </div>
+            <div class="control-grid-2">
+              <div class="field">
+                <label for="cfg-curve">Bevel Profile</label>
+                <select id="cfg-curve">
+                  <option value="smooth" selected>Smooth Dome</option>
+                  <option value="linear">Linear Slope</option>
+                  <option value="chiseled">Chiseled Edge</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-smooth">Smooth Passes</label>
+                <select id="cfg-smooth">
+                  <option value="0">0 (Sharp)</option>
+                  <option value="1" selected>1 (Crisp)</option>
+                  <option value="2">2 (Soft)</option>
+                  <option value="3">3 (Round)</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-grid-2" style="margin-top:7px;">
+              <div class="field">
+                <label for="cfg-nsteps">Normal Quantize</label>
+                <select id="cfg-nsteps">
+                  <option value="0" selected>Smooth</option>
+                  <option value="4">4-Step Pixel</option>
+                  <option value="6">6-Step Pixel</option>
+                  <option value="8">8-Step Pixel</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-tangent">Tangent Y</label>
+                <select id="cfg-tangent">
+                  <option value="gl" selected>OpenGL / Godot (+Y)</option>
+                  <option value="dx">DirectX / Unity (-Y)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Dynamic 2D Lights</h3>
+            <div id="lights-list" class="lights-list"></div>
+            <div class="control-grid-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="cfg-ambient">Ambient</label>
+                <input id="cfg-ambient" type="range" min="0.05" max="0.8" step="0.05" value="0.26" />
+              </div>
+              <div class="field">
+                <label for="cfg-rim">Rim Glow</label>
+                <input id="cfg-rim" type="range" min="0" max="0.8" step="0.05" value="0.25" />
+              </div>
+            </div>
+            <div class="control-grid-2" style="margin-top:7px;">
+              <div class="field">
+                <label for="cfg-spec-int">Specular Power</label>
+                <input id="cfg-spec-int" type="range" min="0" max="1.5" step="0.05" value="0.85" />
+              </div>
+              <div class="field">
+                <label for="cfg-cel">Cel Bands</label>
+                <select id="cfg-cel">
+                  <option value="0" selected>Smooth</option>
+                  <option value="3">3-Band Cel</option>
+                  <option value="4">4-Band Cel</option>
+                  <option value="5">5-Band Cel</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Export PBR &amp; Engine Assets</h3>
+            <div class="export-grid">
+              <button id="exp-lit" class="btn btn-secondary" type="button">Lit Preview PNG</button>
+              <button id="exp-normal" class="btn btn-primary" type="button">Normal Map (_n)</button>
+              <button id="exp-height" class="btn btn-secondary" type="button">Height Map (_h)</button>
+              <button id="exp-spec" class="btn btn-secondary" type="button">Specular (_s)</button>
+              <button id="exp-gif" class="btn btn-primary" type="button">Orbit Lit GIF</button>
+              <button id="exp-godot" class="btn btn-secondary" type="button">Godot 4 .tres</button>
+            </div>
+            <button id="exp-pack" class="btn btn-accent btn-full" type="button">
+              Export Full PBR Pack (.zip)
+            </button>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pro Upgrade Modal (Demo Mode) -->
+  <div id="pro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Unlock SpriteLume Pro</h2>
+        <button id="btn-close-modal" class="btn btn-xs" type="button">Close</button>
+      </div>
+      <p class="modal-lead" id="modal-reason">Included in SpriteLume Pro Edition.</p>
+      <ul class="modal-list">
+        <li>Custom PNG uploads up to <strong>512x512</strong> + <strong>Sprite Sheet Slicing</strong></li>
+        <li>Export <strong>Normal Map (_n.png)</strong>, <strong>Height Map (_h.png)</strong>, and <strong>Specular Mask (_s.png)</strong></li>
+        <li><strong>Orbiting Light GIF</strong> export for showcasing your game art</li>
+        <li><strong>Godot 4 CanvasTexture (.tres)</strong> &amp; <strong>Full PBR Pack (.zip)</strong></li>
+        <li>100% Offline Studio + Royalty-Free Commercial License</li>
+      </ul>
+      <div class="modal-footer">
+        <span class="modal-hint">Download the Pro Edition from the itch.io section below.</span>
+        <button id="btn-modal-ok" class="btn btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="edition.js"></script>
+  <script src="samples.js"></script>
+  <script src="normal_engine.js"></script>
+  <script src="lighting.js"></script>
+  <script src="exporters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

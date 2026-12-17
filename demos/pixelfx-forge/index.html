@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFX Forge — Procedural Pixel-Art VFX Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">
+            <span>PixelFX Forge</span>
+            <span id="edition-badge" class="badge badge-pro">PRO</span>
+          </div>
+          <div class="brand-sub">Procedural Pixel-Art VFX Sprite-Sheet Studio</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="status-pill" id="status-pill">Ready</div>
+        <button id="btn-upgrade-top" class="btn btn-accent hidden" type="button">
+          Unlock Pro Edition
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Studio -->
+    <main class="studio-grid">
+      <!-- Left: VFX Generators -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <h2>VFX Generators</h2>
+          <span class="panel-count" id="vfx-count">16 effects</span>
+        </div>
+        <div id="vfx-list" class="vfx-list"></div>
+      </aside>
+
+      <!-- Center: Live Preview Stage & Filmstrip -->
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button id="btn-play" class="btn btn-icon" type="button" title="Play / Pause (Space)">Pause</button>
+            <button id="btn-prev" class="btn btn-icon" type="button" title="Previous Frame">&lt;</button>
+            <button id="btn-next" class="btn btn-icon" type="button" title="Next Frame">&gt;</button>
+            <span class="frame-counter" id="frame-counter">1 / 12</span>
+          </div>
+
+          <div class="toolbar-group">
+            <label class="inline-label" for="bg-mode">BG</label>
+            <select id="bg-mode" class="select-sm">
+              <option value="checker">Checker</option>
+              <option value="dark" selected>Dark Slate</option>
+              <option value="dungeon">Dungeon Stone</option>
+              <option value="grass">Forest Turf</option>
+              <option value="sky">Day Sky</option>
+            </select>
+
+            <label class="inline-label" for="zoom-range">Zoom</label>
+            <input id="zoom-range" type="range" min="2" max="12" step="1" value="7" />
+            <span id="zoom-val" class="mono-val">7x</span>
+
+            <label class="toggle-chip" title="Overlay previous frame faintly">
+              <input id="opt-onion" type="checkbox" />
+              <span>Onion</span>
+            </label>
+            <label class="toggle-chip" title="Show pixel grid lines">
+              <input id="opt-grid" type="checkbox" />
+              <span>Grid</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="stage-viewport">
+          <canvas id="preview-canvas" width="256" height="256"></canvas>
+          <div class="stage-overlay-info" id="stage-info">32x32 px • 12 frames • 12 FPS</div>
+        </div>
+
+        <!-- Quick Seed Variations -->
+        <div class="variations-bar">
+          <div class="variations-label">
+            <span>Seed Variations</span>
+            <button id="btn-reroll-vars" class="btn btn-xs" type="button">Reroll 4</button>
+          </div>
+          <div id="variations-grid" class="variations-grid"></div>
+        </div>
+
+        <!-- Frame Filmstrip -->
+        <div class="filmstrip-wrap">
+          <div class="filmstrip-header">
+            <span>Frame Strip</span>
+            <span id="loop-tag" class="loop-tag">One-Shot</span>
+          </div>
+          <div id="filmstrip" class="filmstrip"></div>
+        </div>
+      </section>
+
+      <!-- Right: Parameters, Palettes & Exports -->
+      <aside class="panel panel-right">
+        <div class="panel-scroll">
+          <section class="control-section">
+            <h3>Canvas & Timing</h3>
+            <div class="control-grid-2">
+              <div class="field">
+                <label for="cfg-size">Resolution</label>
+                <select id="cfg-size"></select>
+              </div>
+              <div class="field">
+                <label for="cfg-frames">Frames</label>
+                <input id="cfg-frames" type="number" min="4" max="32" value="12" />
+              </div>
+              <div class="field">
+                <label for="cfg-fps">FPS</label>
+                <input id="cfg-fps" type="number" min="4" max="30" value="14" />
+              </div>
+              <div class="field">
+                <label for="cfg-seed">Seed</label>
+                <div class="seed-row">
+                  <input id="cfg-seed" type="number" min="1" max="999999" value="4201" />
+                  <button id="btn-rand-seed" class="btn btn-xs" type="button" title="Randomize Seed">Dice</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Style & Physics</h3>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="cfg-scale">Scale / Radius</label>
+                <span id="val-scale" class="mono-val">1.00</span>
+              </div>
+              <input id="cfg-scale" type="range" min="0.5" max="1.5" step="0.05" value="1.0" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="cfg-intensity">Particle Density</label>
+                <span id="val-intensity" class="mono-val">1.00</span>
+              </div>
+              <input id="cfg-intensity" type="range" min="0.4" max="1.6" step="0.05" value="1.0" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="cfg-chaos">Turbulence / Chaos</label>
+                <span id="val-chaos" class="mono-val">1.00</span>
+              </div>
+              <input id="cfg-chaos" type="range" min="0.2" max="1.8" step="0.05" value="1.0" />
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-row">
+              <h3>Color Palette</h3>
+              <button id="btn-match-palette" class="btn btn-xs" type="button" title="Reset to effect's recommended palette">Auto</button>
+            </div>
+            <div id="palette-grid" class="palette-grid"></div>
+            <div id="custom-palette-box" class="custom-palette-box hidden">
+              <label for="cfg-custom-hex">Custom Hex Ramp (dark -> bright)</label>
+              <input id="cfg-custom-hex" type="text" value="#120d1d, #561d5e, #c93872, #ff8f66, #fff2b2" />
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Pixel Post-Processing</h3>
+            <div class="control-grid-2">
+              <div class="field">
+                <label for="cfg-outline">1px Outline</label>
+                <select id="cfg-outline">
+                  <option value="none">None</option>
+                  <option value="black" selected>Pure Black</option>
+                  <option value="dark">Palette Darkest</option>
+                  <option value="white">Bright Rim</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-sheet-layout">Sheet Layout</label>
+                <select id="cfg-sheet-layout">
+                  <option value="strip" selected>Horizontal Strip</option>
+                  <option value="grid">Compact Grid</option>
+                </select>
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="toggle-chip">
+                <input id="cfg-dither" type="checkbox" checked />
+                <span>Bayer 4x4 Dither</span>
+              </label>
+              <label class="toggle-chip">
+                <input id="cfg-glow" type="checkbox" checked />
+                <span>Hot Core Boost</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section export-section">
+            <h3>Export Game-Ready Assets</h3>
+            <div class="export-grid">
+              <button id="exp-frame-png" class="btn btn-secondary" type="button">Current Frame PNG</button>
+              <button id="exp-sheet-png" class="btn btn-primary" type="button">Sprite Sheet PNG</button>
+              <button id="exp-gif" class="btn btn-primary" type="button">Animated GIF</button>
+              <button id="exp-frames-zip" class="btn btn-secondary" type="button">Frames ZIP</button>
+              <button id="exp-godot" class="btn btn-secondary" type="button">Godot 4 .tres</button>
+              <button id="exp-json" class="btn btn-secondary" type="button">Atlas JSON</button>
+            </div>
+            <button id="exp-batch-zip" class="btn btn-accent btn-full" type="button">
+              Export 4-Seed Batch Pack (.zip)
+            </button>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pro Upgrade Modal (Demo Mode) -->
+  <div id="pro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Unlock PixelFX Forge Pro</h2>
+        <button id="btn-close-modal" class="btn btn-xs" type="button">Close</button>
+      </div>
+      <p class="modal-lead" id="modal-reason">
+        This feature is included in the full Pro Edition.
+      </p>
+      <ul class="modal-list">
+        <li>All <strong>16 Procedural VFX Generators</strong> (Lightning, Portal, Frost, Laser, Heal, Blood, Dust, and more)</li>
+        <li>Full <strong>64x64, 96x96 &amp; 128x128</strong> pixel canvas resolutions + Custom Hex Palettes</li>
+        <li><strong>Sprite Sheet PNG</strong> (Strip &amp; Grid), <strong>Animated GIF</strong>, and <strong>Frames ZIP</strong></li>
+        <li><strong>Godot 4 SpriteFrames (.tres)</strong> + <strong>Unity / Aseprite Atlas JSON</strong></li>
+        <li><strong>4-Seed Batch Pack ZIP</strong> + Royalty-Free Commercial License</li>
+      </ul>
+      <div class="modal-footer">
+        <span class="modal-hint">Download the Pro Edition directly from the itch.io section below this player.</span>
+        <button id="btn-modal-ok" class="btn btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="edition.js"></script>
+  <script src="palettes.js"></script>
+  <script src="engine.js"></script>
+  <script src="exporters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

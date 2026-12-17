@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTile Forge — 47-Tile Blob &amp; Wang Tileset Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">
+            <span>AutoTile Forge</span>
+            <span id="edition-badge" class="badge badge-pro">PRO</span>
+          </div>
+          <div class="brand-sub">47-Tile Blob &amp; 16-Tile Wang Pixel Tileset Studio</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="status-pill" id="status-pill">Ready</div>
+        <button id="btn-upgrade-top" class="btn btn-accent hidden" type="button">
+          Unlock Pro Edition
+        </button>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <!-- Left: Biome Themes -->
+      <aside class="panel panel-left">
+        <div class="panel-header">
+          <h2>Biome Themes</h2>
+          <span class="panel-count" id="biome-count">8 biomes</span>
+        </div>
+        <div class="panel-left-scroll">
+          <div id="biome-list" class="biome-list"></div>
+
+          <div id="custom-colors-box" class="custom-box hidden">
+            <div class="section-label">Custom 5-Color Ramp</div>
+            <div class="custom-swatches">
+              <label><span>Out</span><input id="col-0" type="color" value="#14131c" /></label>
+              <label><span>Shd</span><input id="col-1" type="color" value="#3d3852" /></label>
+              <label><span>Mid</span><input id="col-2" type="color" value="#665d85" /></label>
+              <label><span>Rim</span><input id="col-3" type="color" value="#9f93bf" /></label>
+              <label><span>Cap</span><input id="col-4" type="color" value="#38bdf8" /></label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive Paint Map / 47-Tile Atlas / 16-Tile Wang -->
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <select id="view-mode" class="select-sm">
+              <option value="map" selected>Interactive Paint Map</option>
+              <option value="blob47">47-Tile Blob Atlas (12x4)</option>
+              <option value="wang16">16-Tile Wang Atlas (4x4)</option>
+            </select>
+
+            <button id="tool-paint" class="btn btn-icon active-toggle" type="button">Paint</button>
+            <button id="tool-erase" class="btn btn-icon" type="button">Erase</button>
+          </div>
+
+          <div class="toolbar-group">
+            <button id="preset-plat" class="btn btn-xs" type="button">Platformer</button>
+            <button id="preset-dung" class="btn btn-xs" type="button">Dungeon</button>
+            <button id="preset-isl" class="btn btn-xs" type="button">Islands</button>
+            <button id="preset-clr" class="btn btn-xs" type="button">Clear</button>
+
+            <label class="toggle-chip">
+              <input id="opt-grid" type="checkbox" checked />
+              <span>Grid</span>
+            </label>
+            <label class="inline-label" for="zoom-range">Zoom</label>
+            <input id="zoom-range" type="range" min="1" max="4" step="1" value="2" />
+            <span id="zoom-val" class="mono-val">2x</span>
+          </div>
+        </div>
+
+        <div class="stage-viewport" id="stage-viewport">
+          <canvas id="stage-canvas" width="512" height="320"></canvas>
+          <div class="stage-hint" id="stage-hint">Left-drag to paint terrain • Right-drag or Erase button to clear • 47 tiles update live</div>
+        </div>
+      </section>
+
+      <!-- Right: Tile Parameters & Exporters -->
+      <aside class="panel panel-right">
+        <div class="panel-scroll">
+          <section class="control-section">
+            <h3>Tileset Geometry</h3>
+            <div class="control-grid-2">
+              <div class="field">
+                <label for="cfg-size">Tile Size</label>
+                <select id="cfg-size"></select>
+              </div>
+              <div class="field">
+                <label for="cfg-seed">Seed</label>
+                <div class="seed-row">
+                  <input id="cfg-seed" type="number" min="1" max="99999" value="1042" />
+                  <button id="btn-rand-seed" class="btn btn-xs" type="button">Dice</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Bevel &amp; Surface</h3>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-corner">Corner Radius</label><span id="val-corner" class="mono-val">3</span></div>
+              <input id="cfg-corner" type="range" min="0" max="5" step="1" value="3" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-cap">Top Cap Height</label><span id="val-cap" class="mono-val">3</span></div>
+              <input id="cfg-cap" type="range" min="2" max="6" step="1" value="3" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-top"><label for="cfg-detail">Texture Detail</label><span id="val-detail" class="mono-val">1.00</span></div>
+              <input id="cfg-detail" type="range" min="0.2" max="1.6" step="0.1" value="1.0" />
+            </div>
+            <div class="checkbox-row">
+              <label class="toggle-chip"><input id="cfg-outline" type="checkbox" checked /><span>1px Outline</span></label>
+              <label class="toggle-chip"><input id="cfg-dither" type="checkbox" checked /><span>Bayer Dither</span></label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <h3>Export Game-Ready Tilesets</h3>
+            <div class="export-grid">
+              <button id="exp-wang16" class="btn btn-secondary" type="button">16-Tile Wang PNG</button>
+              <button id="exp-blob47" class="btn btn-primary" type="button">47-Tile Blob PNG</button>
+              <button id="exp-map" class="btn btn-secondary" type="button">Test Map PNG</button>
+              <button id="exp-godot" class="btn btn-primary" type="button">Godot 4 TileSet .tres</button>
+              <button id="exp-tiled" class="btn btn-secondary" type="button">Tiled .tsx</button>
+            </div>
+            <button id="exp-pack" class="btn btn-accent btn-full" type="button">
+              Export Complete AutoTile Pack (.zip)
+            </button>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pro Modal (Demo) -->
+  <div id="pro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Unlock AutoTile Forge Pro</h2>
+        <button id="btn-close-modal" class="btn btn-xs" type="button">Close</button>
+      </div>
+      <p class="modal-lead" id="modal-reason">Included in AutoTile Forge Pro Edition.</p>
+      <ul class="modal-list">
+        <li>All <strong>8 Biome Themes</strong> + <strong>Custom 5-Color Ramp</strong></li>
+        <li>Full <strong>16×16, 24×24 &amp; 32×32</strong> tile sizes</li>
+        <li><strong>47-Tile Seamless Blob Atlas PNG</strong> (`12×4`) + <strong>Test Map PNG</strong></li>
+        <li><strong>Godot 4 TileSet (.tres)</strong> with all 47 peering bits pre-mapped</li>
+        <li><strong>Tiled (.tsx)</strong> WangSet XML + <strong>Complete Pack (.zip)</strong></li>
+      </ul>
+      <div class="modal-footer">
+        <span class="modal-hint">Download the Pro Edition from the itch.io section below.</span>
+        <button id="btn-modal-ok" class="btn btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="edition.js"></script>
+  <script src="biomes.js"></script>
+  <script src="blob47.js"></script>
+  <script src="exporters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
