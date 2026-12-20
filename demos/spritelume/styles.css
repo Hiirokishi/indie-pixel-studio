@@ -204,7 +204,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
 .modal-lead { margin: 0 0 10px; line-height: 1.45; }
 .modal-list { margin: 0 0 14px; padding-left: 18px; color: var(--muted); line-height: 1.55; }
 .modal-list strong { color: var(--text); }
-.modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; }
+.modal-footer a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .modal-hint { font-size: 11px; color: var(--accent); }
 
 @media (max-width: 1040px) {

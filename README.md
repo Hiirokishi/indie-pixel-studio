@@ -1,20 +1,21 @@
 # Indie Pixel Studio
 
-Three zero-dependency, 100% offline procedural pixel-art tools built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
+Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
-**[Launch Free Live Browser Demos (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 3 Pro Editions — $14.99 Bundle (Save 37% on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
+**[Get All 5 Tools & Asset Packs — $9.99 Winter Bundle (Save 75% on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[50% OFF Winter Launch Sale ($3.99 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
 
-## Included Tools
+## Procedural Generator Studios
 
 ### 1. PixelFX Forge — Procedural Pixel-Art VFX Generator
 ![PixelFX Forge Showcase](assets/pixelfx_showcase.gif)
 * **16 procedural pixel VFX** (Fireball Explosion, Sword Slash, Hit Impact, Laser Beam, Shockwave, Blood, Lightning, Magic Portal, Healing Aura, Frost Shatter, Poison Bubbles, Loot Sparkle, Campfire, Smoke, Splash, Dash Dust)
 * Crisp binary alpha, 4×4 Bayer ordered dithering, 1px pixel outlines, 14 curated indie palettes + custom hex ramps
 * **Pro Exports:** Transparent PNG Strip/Grid, Animated GIF89a, Frames ZIP, Godot 4 `SpriteFrames` (`.tres`), Atlas JSON, 4-Seed Batch Pack
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/pixelfx-forge/) • [Pro Edition on itch.io ($5.99 Winter Sale)](https://hiirokishi.itch.io/pixelfx-forge)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/pixelfx-forge/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/pixelfx-forge)
 
 ---
 
@@ -23,7 +24,7 @@ Three zero-dependency, 100% offline procedural pixel-art tools built for indie g
 * Turns flat 2D sprites and tiles into beveled **Normal (`_n.png`)**, **Height (`_h.png`)**, and **Specular (`_s.png`)** maps
 * Interactive draggable 3-light Blinn-Phong viewport, cel-shading bands, 4/6/8-step pixel normal quantization, 4-Up Quad View
 * **Pro Exports:** `_n.png`, `_h.png`, `_s.png`, Orbiting Light GIF, Godot 4 `CanvasTexture` (`.tres`), Full PBR Pack ZIP
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/spritelume/) • [Pro Edition on itch.io ($5.99 Winter Sale)](https://hiirokishi.itch.io/spritelume)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/spritelume/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/spritelume)
 
 ---
 
@@ -32,11 +33,43 @@ Three zero-dependency, 100% offline procedural pixel-art tools built for indie g
 * Generates seamless **47-Tile Blob (`12×4`)** and **16-Tile Wang (`4×4`)** tilesets across 8 procedural biomes
 * Live `16×10` interactive paintable test map to verify every outer corner and concave inner notch in real time
 * **Pro Exports:** 47-Tile Blob PNG, 16-Tile Wang PNG, Test Map PNG, Godot 4 `TileSet` (`.tres` with all 47 peering bits), Tiled (`.tsx`) XML, Pack ZIP
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/autotile-forge/) • [Pro Edition on itch.io ($5.99 Winter Sale)](https://hiirokishi.itch.io/autotile-forge)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/autotile-forge/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/autotile-forge)
+
+---
+
+## Game-Ready Asset Packs
+
+### 4. 160+ Pixel-Art VFX Mega-Pack
+![160+ Pixel-Art VFX Mega-Pack](assets/vfx_megapack_cover.gif)
+* **497 files:** 16 VFX types × 10 curated palettes = 160 transparent PNG sprite sheets + 160 Godot 4 `SpriteFrames` (`.tres`) + 160 Atlas JSON + 16 preview GIFs
+* Royalty-free commercial license, zero generative AI
+* [Free 16-VFX Sample & Full Pack on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/160-pixel-vfx-mega-pack)
+
+---
+
+### 5. 4-Theme Pixel UI & HUD Kit
+![4-Theme Pixel UI & HUD Kit](assets/pixel_ui_kit_cover.gif)
+* **193 files across 4 complete themes:** Dark Fantasy, Cozy Pastel, Retro RPG, and Sci-Fi Cyber
+* 9-slice panels, 4-state buttons, HP/MP/XP/Gold bars, inventory/controls, 4 cursors, 64 icons, and Godot 4 `Theme` (`.tres`)
+* [Free Dark Fantasy Sample & Full Kit on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/4-theme-pixel-ui-hud-kit)
+
+---
+
+## 100% Free Browser Tools & CC0 Packs
+
+### PixelOutline & Palette Lab (100% Free)
+![PixelOutline & Palette Lab](assets/outline_lab_cover.gif)
+* Client-side pixel sprite utility: 1px (4/8-neighbor) & 2px outlines, 14-palette swapper with 4×4 Bayer dithering, auto-trim transparency, and 2×–8× integer PNG upscale—zero uploads required
+* [Launch Free Browser Tool](https://hiirokishi.github.io/indie-pixel-studio/demos/pixel-outline-lab/) • [itch.io Page](https://hiirokishi.itch.io/pixel-outline-palette-lab)
+
+### 86-File Free CC0 Starter Pack (Public Domain)
+![86-File Free CC0 Starter Pack](assets/starter_pack_cover.gif)
+* **86 CC0 1.0 files:** 10+ VFX sprite sheets + 4 explosion variations, Knight PBR pack + Chest/Potion/Crystal/Brick normal maps & orbit GIFs, and 5× 47-tile Blob biomes with Godot 4 `.tres` & Tiled `.tsx`
+* [Download Free on itch.io](https://hiirokishi.itch.io/free-pixel-vfx-normals-tileset-pack)
 
 ---
 
 ## Godot 4 Editor Plugin (`addons/indie_pixel_studio`)
-Install `addons/indie_pixel_studio/` into your Godot 4 project and enable **Indie Pixel Studio** under **Project → Project Settings → Plugins**. It adds a **Pixel Studio** bottom dock with 1-click buttons to spawn the included CC0 sample `AnimatedSprite2D` (`SpriteFrames`), normal-mapped `Sprite2D` (`CanvasTexture`), and 47-tile `TileMapLayer` (`TileSet`), plus quick links to launch all 3 free browser generators.
+Install `addons/indie_pixel_studio/` into your Godot 4 project and enable **Indie Pixel Studio** under **Project → Project Settings → Plugins**. It adds a **Pixel Studio** bottom dock with 1-click buttons to spawn the included CC0 sample `AnimatedSprite2D` (`SpriteFrames`), normal-mapped `Sprite2D` (`CanvasTexture`), and 47-tile `TileMapLayer` (`TileSet`), plus quick links to launch the free browser generators.
 
-You can also use [`godot4-helpers/pixel_pipeline_import.gd`](godot4-helpers/pixel_pipeline_import.gd) (`Ctrl+Shift+X` in Godot's Script Editor) or grab the **[86-File Free CC0 Starter Pack on itch.io](https://hiirokishi.itch.io/free-pixel-vfx-normals-tileset-pack)**.
+You can also use [`godot4-helpers/pixel_pipeline_import.gd`](godot4-helpers/pixel_pipeline_import.gd) (`Ctrl+Shift+X` in Godot's Script Editor).
