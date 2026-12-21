@@ -4,7 +4,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
 **[Get All 5 Tools & Asset Packs — $9.99 Winter Bundle (Save 75% on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
-**[50% OFF Winter Launch Sale ($3.99 Each)](https://itch.io/s/240476/winter-launch-sale)**
+**[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
 
@@ -15,7 +15,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 * **16 procedural pixel VFX** (Fireball Explosion, Sword Slash, Hit Impact, Laser Beam, Shockwave, Blood, Lightning, Magic Portal, Healing Aura, Frost Shatter, Poison Bubbles, Loot Sparkle, Campfire, Smoke, Splash, Dash Dust)
 * Crisp binary alpha, 4×4 Bayer ordered dithering, 1px pixel outlines, 14 curated indie palettes + custom hex ramps
 * **Pro Exports:** Transparent PNG Strip/Grid, Animated GIF89a, Frames ZIP, Godot 4 `SpriteFrames` (`.tres`), Atlas JSON, 4-Seed Batch Pack
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/pixelfx-forge/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/pixelfx-forge)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/pixelfx-forge/) • [Pro Edition on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/pixelfx-forge)
 
 ---
 
@@ -24,7 +24,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 * Turns flat 2D sprites and tiles into beveled **Normal (`_n.png`)**, **Height (`_h.png`)**, and **Specular (`_s.png`)** maps
 * Interactive draggable 3-light Blinn-Phong viewport, cel-shading bands, 4/6/8-step pixel normal quantization, 4-Up Quad View
 * **Pro Exports:** `_n.png`, `_h.png`, `_s.png`, Orbiting Light GIF, Godot 4 `CanvasTexture` (`.tres`), Full PBR Pack ZIP
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/spritelume/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/spritelume)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/spritelume/) • [Pro Edition on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/spritelume)
 
 ---
 
@@ -33,7 +33,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 * Generates seamless **47-Tile Blob (`12×4`)** and **16-Tile Wang (`4×4`)** tilesets across 8 procedural biomes
 * Live `16×10` interactive paintable test map to verify every outer corner and concave inner notch in real time
 * **Pro Exports:** 47-Tile Blob PNG, 16-Tile Wang PNG, Test Map PNG, Godot 4 `TileSet` (`.tres` with all 47 peering bits), Tiled (`.tsx`) XML, Pack ZIP
-* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/autotile-forge/) • [Pro Edition on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/autotile-forge)
+* [Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/autotile-forge/) • [Pro Edition on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/autotile-forge)
 
 ---
 
@@ -43,7 +43,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![160+ Pixel-Art VFX Mega-Pack](assets/vfx_megapack_cover.gif)
 * **497 files:** 16 VFX types × 10 curated palettes = 160 transparent PNG sprite sheets + 160 Godot 4 `SpriteFrames` (`.tres`) + 160 Atlas JSON + 16 preview GIFs
 * Royalty-free commercial license, zero generative AI
-* [Free 16-VFX Sample & Full Pack on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/160-pixel-vfx-mega-pack)
+* [Free 16-VFX Sample & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/160-pixel-vfx-mega-pack)
 
 ---
 
@@ -51,7 +51,7 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![4-Theme Pixel UI & HUD Kit](assets/pixel_ui_kit_cover.gif)
 * **193 files across 4 complete themes:** Dark Fantasy, Cozy Pastel, Retro RPG, and Sci-Fi Cyber
 * 9-slice panels, 4-state buttons, HP/MP/XP/Gold bars, inventory/controls, 4 cursors, 64 icons, and Godot 4 `Theme` (`.tres`)
-* [Free Dark Fantasy Sample & Full Kit on itch.io ($3.99 — 50% OFF)](https://hiirokishi.itch.io/4-theme-pixel-ui-hud-kit)
+* [Free Dark Fantasy Sample & Full Kit on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/4-theme-pixel-ui-hud-kit)
 
 ---
 
