@@ -3,7 +3,7 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 5 Tools & Asset Packs — $9.99 Winter Bundle (Save 75% on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[Get All 6 Tools & Asset Packs — $9.99 Winter Bundle (Save 79% off $47.94 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
 **[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
@@ -55,6 +55,14 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 ---
 
+### 6. 200+ Pixel RPG Icons & Loot Pack
+![200+ Pixel RPG Icons & Loot Pack](assets/rpg_icons_full_cover.gif)
+* **612 files:** 50 hand-crafted icons × 4 palettes (`Classic Fantasy`, `Dark Dungeon`, `Cozy Pastel`, `Arcane Cyber`) in `16×16` & `32×32` PNGs, sprite sheets, Atlas JSON, and 200 Godot 4 `AtlasTexture` (`.tres`) resources
+* Includes free 32-icon CC0 sample download
+* [Free 32-Icon Sample & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/200-pixel-rpg-icons-loot-pack)
+
+---
+
 ## 100% Free Browser Tools & CC0 Packs
 
 ### PixelOutline & Palette Lab (100% Free)
@@ -66,6 +74,11 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![86-File Free CC0 Starter Pack](assets/starter_pack_cover.gif)
 * **86 CC0 1.0 files:** 10+ VFX sprite sheets + 4 explosion variations, Knight PBR pack + Chest/Potion/Crystal/Brick normal maps & orbit GIFs, and 5× 47-tile Blob biomes with Godot 4 `.tres` & Tiled `.tsx`
 * [Download Free on itch.io](https://hiirokishi.itch.io/free-pixel-vfx-normals-tileset-pack)
+
+### FREE 32 Pixel RPG Icons & Loot (CC0 1.0 Public Domain)
+![FREE 32 Pixel RPG Icons & Loot (CC0)](assets/rpg_icons_free_cover.gif)
+* **100 CC0 1.0 files:** 32 Classic Fantasy icons (weapons, armor, potions, food, gems, chest, keys, scroll, heart) in `16×16` & `32×32` PNGs, sprite sheets, and 32 Godot 4 `.tres` resources
+* [Download Free on itch.io](https://hiirokishi.itch.io/free-32-pixel-rpg-icons-cc0)
 
 ---
 
