@@ -3,7 +3,7 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 6 Tools & Asset Packs — $9.99 Winter Bundle (Save 79% off $47.94 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[Get All 8 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 84% off $63.92 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
 **[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
@@ -63,6 +63,22 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 ---
 
+### 7. 60+ Animated Pixel RPG Monsters & Heroes
+![60+ Animated Pixel RPG Monsters & Heroes](assets/rpg_sprites_full_cover.gif)
+* **242 files / 720 animation frames:** 4 heroes + 16 monsters & boss dragonling × 3 palettes (`Classic`, `Shadow`, `Arcane`), 12 frames each (`4f Idle`, `4f Walk`, `4f Attack`) + 60 Godot 4 `SpriteFrames` (`.tres`)
+* Includes free 6-character CC0 animated sample
+* [Free 6-Sprite Sample & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/60-animated-pixel-rpg-monsters-heroes)
+
+---
+
+### 8. Top-Down Pixel Dungeon & 8-Biome Autotileset + 48 Props
+![Top-Down Pixel Dungeon & 8-Biome Autotileset + 48 Props](assets/dungeon_tileset_cover.gif)
+* **165 files:** 8 complete 47-tile Blob biomes (`16×16` & `32×32`) with Godot 4 `TileSet` (`.tres`, all 47 peering bits) & Tiled `.tsx` + 48 hand-crafted props + 3 animated flickering light props (`torch`, `brazier`, `campfire`)
+* Includes free Dark Dungeon + 12-prop sample
+* [Free Dungeon Sample & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/pixel-dungeon-8-biome-autotileset-props)
+
+---
+
 ## 100% Free Browser Tools & CC0 Packs
 
 ### PixelOutline & Palette Lab (100% Free)
@@ -79,6 +95,11 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![FREE 32 Pixel RPG Icons & Loot (CC0)](assets/rpg_icons_free_cover.gif)
 * **100 CC0 1.0 files:** 32 Classic Fantasy icons (weapons, armor, potions, food, gems, chest, keys, scroll, heart) in `16×16` & `32×32` PNGs, sprite sheets, and 32 Godot 4 `.tres` resources
 * [Download Free on itch.io](https://hiirokishi.itch.io/free-32-pixel-rpg-icons-cc0)
+
+### FREE 6 Animated Pixel RPG Monsters & Heroes (CC0 1.0 Public Domain)
+![FREE 6 Animated Pixel RPG Monsters & Heroes (CC0)](assets/rpg_sprites_free_cover.gif)
+* **26 CC0 1.0 files / 72 frames:** Knight, Mage, Slime, Goblin, Skeleton & Bat with 12 frames each (`Idle`, `Walk`, `Attack`), preview GIFs, and 6 Godot 4 `SpriteFrames` (`.tres`) resources
+* [Download Free on itch.io](https://hiirokishi.itch.io/free-6-animated-rpg-sprites-cc0)
 
 ---
 
