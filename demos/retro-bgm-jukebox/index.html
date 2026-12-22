@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro RPG Music Jukebox — Indie Pixel Studio</title>
+  <style>
+    :root {
+      --bg:#0c0f16; --panel:#141925; --border:#273249; --text:#e6ebf5; --muted:#94a3b8;
+      --purple:#a855f7; --pink:#db2777; --emerald:#10b981; --amber:#f59e0b; --cyan:#38bdf8;
+    }
+    * { box-sizing:border-box; }
+    html, body {
+      margin:0; padding:0; width:100%; height:100%;
+      background:var(--bg); color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      overflow:hidden;
+    }
+    .app {
+      width:100%; max-width:920px; height:100%; max-height:560px;
+      margin:0 auto; padding:12px 14px 10px;
+      display:flex; flex-direction:column; gap:9px;
+    }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .brand h1 { margin:0; font-size:16.5px; letter-spacing:-0.2px; }
+    .brand p { margin:1px 0 0; font-size:11px; color:var(--muted); }
+    .badge {
+      font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px;
+      color:#f5d0fe; background:rgba(168,85,247,0.16); border:1px solid rgba(168,85,247,0.5); white-space:nowrap;
+    }
+    .viz-row {
+      display:flex; align-items:center; gap:10px;
+      background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 10px;
+    }
+    #spec { flex:1; height:76px; background:#090c12; border:1px solid #1f293d; border-radius:7px; display:block; }
+    .mixer {
+      width:248px; display:flex; flex-direction:column; gap:6px; font-size:11px; color:var(--muted);
+    }
+    .toggles { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+    .tog {
+      padding:4px 2px; border-radius:6px; border:1px solid #334155; background:#1c2538; color:#cbd5e1;
+      font-size:10px; font-weight:700; cursor:pointer;
+    }
+    .tog.on { border-color:var(--emerald); background:rgba(16,185,129,0.2); color:#6ee7b7; }
+    .ctrl-line { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ctrl-line input[type=range] { width:126px; accent-color:var(--purple); cursor:pointer; }
+    .stop-btn {
+      padding:5px 8px; border-radius:6px; border:1px solid #475569; background:#1f293d;
+      color:#f8fafc; font-weight:700; font-size:11px; cursor:pointer;
+    }
+    .stop-btn:hover { border-color:#f87171; }
+    .tracks {
+      flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; min-height:0;
+    }
+    .card {
+      border:1px solid var(--border); background:var(--panel); color:var(--text);
+      border-radius:10px; padding:10px 11px; text-align:left; cursor:pointer;
+      display:flex; flex-direction:column; justify-content:space-between;
+      position:relative; overflow:hidden; transition:border-color 0.12s, background 0.12s, transform 0.06s;
+    }
+    .card::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--c, var(--purple)); }
+    .card:hover { border-color:var(--c, var(--purple)); background:#1a2233; }
+    .card.active { border-color:#fff; background:#23203d; transform:scale(0.99); }
+    .card .meta { display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:700; color:var(--c, var(--purple)); text-transform:uppercase; letter-spacing:0.5px; }
+    .card .title { font-size:13.5px; font-weight:700; color:#f8fafc; margin:4px 0 2px; }
+    .card .sub { font-size:10.5px; color:var(--muted); }
+    .cta-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      background:linear-gradient(135deg,rgba(147,51,234,0.22),rgba(219,39,119,0.16));
+      border:1px solid rgba(168,85,247,0.55); border-radius:9px; padding:7px 10px;
+    }
+    .cta-bar span { font-size:11px; color:#e2e8f0; }
+    .cta-btns { display:flex; gap:6px; flex-wrap:nowrap; }
+    .cta {
+      padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700;
+      text-decoration:none; white-space:nowrap; border:1px solid transparent;
+    }
+    .cta-free { background:#162432; color:#6ee7b7; border-color:rgba(16,185,129,0.45); }
+    .cta-main { background:var(--purple); color:#fff; }
+    .cta-bundle { background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; border-color:#c084fc; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">
+        <h1>Retro RPG Music Jukebox — Live Multi-Channel Preview</h1>
+        <p>Click any track to stream a seamless WebAudio loop. Toggle Lead, Arp, Bass &amp; Drums live!</p>
+      </div>
+      <div class="badge">6 / 12 LOOPS PREVIEW • ZERO AI</div>
+    </div>
+
+    <div class="viz-row">
+      <canvas id="spec" width="620" height="76"></canvas>
+      <div class="mixer">
+        <div class="toggles">
+          <button class="tog on" data-ch="lead">Lead</button>
+          <button class="tog on" data-ch="arp">Arp</button>
+          <button class="tog on" data-ch="bass">Bass</button>
+          <button class="tog on" data-ch="drums">Drums</button>
+        </div>
+        <div class="ctrl-line"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.02" value="0.52"></div>
+        <button class="stop-btn" id="stopBtn">■ Stop Playback</button>
+      </div>
+    </div>
+
+    <div class="tracks" id="tracks"></div>
+
+    <div class="cta-bar">
+      <span><strong>Download Stereo WAVs:</strong> 44.1 kHz 16-bit + Godot 4 manager</span>
+      <div class="cta-btns">
+        <a class="cta cta-free" href="https://hiirokishi.itch.io/free-3-retro-rpg-music-loops-cc0" target="_blank" rel="noopener">Free 3 CC0 Loops</a>
+        <a class="cta cta-main" href="https://hiirokishi.itch.io/12-retro-rpg-chiptune-music-loops" target="_blank" rel="noopener">All 12 ($2.95)</a>
+        <a class="cta cta-bundle" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 10 Packs ($9.99 · Save 87%)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var NOTE_MAP = { C:0, "C#":1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
+    function nf(n) {
+      var m = (parseInt(n.slice(-1), 10) + 1) * 12 + NOTE_MAP[n.slice(0, -1)];
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    var TRACKS = [
+      { id:0, tag:"TITLE • 124 BPM", title:"Starlight Overture", sub:"C Major • Heroic & Bright", color:"#38bdf8", bpm:124, lead:"square", arp:"triangle", drums:true,
+        chords:[["C4","E4","G4"],["G3","B3","D4"],["A3","C4","E4"],["F3","A3","C4"]],
+        mel:["E5","G5","C6","B5","G5","D5","G5","A5","F5","E5","C5","G5","A5","G5","B4","C5"] },
+      { id:1, tag:"OVERWORLD • 132 BPM ★ FREE", title:"Emerald March", sub:"G Major • Adventurous", color:"#34d399", bpm:132, lead:"square", arp:"square", drums:true,
+        chords:[["G3","B3","D4"],["D3","F#3","A3"],["E3","G3","B3"],["C3","E3","G3"]],
+        mel:["G5","B5","D6","C6","B5","A5","F#5","A5","B5","G5","E5","B5","C5","E5","G5","F#5"] },
+      { id:2, tag:"TOWN • 104 BPM", title:"Cozy Hearth", sub:"F Major • Warm & Peaceful", color:"#fbbf24", bpm:104, lead:"sine", arp:"triangle", drums:false,
+        chords:[["F3","A3","C4"],["C3","E3","G3"],["D3","F3","A3"],["Bb3","D4","F4"]],
+        mel:["A5","C6","F5","G5","E5","G5","F5","A5","D5","F5","Bb5","A5","G5","F5","G5","E5"] },
+      { id:3, tag:"DUNGEON • 110 BPM ★ FREE", title:"Obsidian Crypt", sub:"A Minor • Dark & Eerie", color:"#c084fc", bpm:110, lead:"sawtooth", arp:"square", drums:true,
+        chords:[["A3","C4","E4"],["F3","A3","C4"],["D3","F3","A3"],["E3","G#3","B3"]],
+        mel:["E5","F5","E5","C5","A4","C5","F5","D5","F5","A5","F5","G#5","E5","B4","C5","E5"] },
+      { id:4, tag:"BATTLE • 148 BPM ★ FREE", title:"Steel Clash", sub:"D Minor • Energetic Action", color:"#f87171", bpm:148, lead:"square", arp:"sawtooth", drums:true,
+        chords:[["D3","F3","A3"],["Bb3","D4","F4"],["C3","E3","G3"],["A3","C#4","E4"]],
+        mel:["D5","F5","A5","G5","A5","D6","Bb5","G5","F5","D5","E5","G5","C6","Bb5","A5","E5"] },
+      { id:5, tag:"BOSS • 156 BPM", title:"Crimson Citadel", sub:"F# Minor • Intense Epic", color:"#ec4899", bpm:156, lead:"sawtooth", arp:"square", drums:true,
+        chords:[["F#3","A3","C#4"],["D3","F#3","A3"],["E3","G#3","B3"],["C#3","F3","G#3"]],
+        mel:["F#5","A5","G#5","C#6","A5","D6","C#6","B5","A5","F#5","E5","G#5","B5","E6","C#6","G#5"] }
+    ];
+
+    var ctx = null, master = null, analyser = null, freqData = null;
+    var timer = null, current = null, step = 0;
+    var muted = { lead:false, arp:false, bass:false, drums:false };
+    var volEl = document.getElementById("vol");
+    var canvas = document.getElementById("spec");
+    var g = canvas.getContext("2d");
+    var statusText = "Click any track to play";
+    var cardEls = [];
+
+    function ensureAudio() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = parseFloat(volEl.value);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 128;
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        master.connect(analyser);
+        analyser.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+    }
+
+    volEl.addEventListener("input", function () {
+      if (master) master.gain.value = parseFloat(volEl.value);
+    });
+
+    function tone(type, f, dur, amp) {
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator();
+      var eg = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      eg.gain.setValueAtTime(0.0001, t);
+      eg.gain.linearRampToValueAtTime(amp, t + 0.008);
+      eg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(eg); eg.connect(master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    function kick() {
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator(), eg = ctx.createGain();
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+      eg.gain.setValueAtTime(0.45, t);
+      eg.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(eg); eg.connect(master); o.start(t); o.stop(t + 0.14);
+    }
+
+    function hat(amp) {
+      var len = Math.floor(ctx.sampleRate * 0.035);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var s = ctx.createBufferSource(); s.buffer = buf;
+      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3400;
+      var eg = ctx.createGain();
+      var t = ctx.currentTime;
+      eg.gain.setValueAtTime(amp, t);
+      eg.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+      s.connect(hp); hp.connect(eg); eg.connect(master); s.start(t); s.stop(t + 0.04);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      current = null;
+      statusText = "Stopped — click any track";
+      cardEls.forEach(function (el) { el.classList.remove("active"); });
+    }
+
+    function playTrack(tr) {
+      ensureAudio();
+      stop();
+      current = tr; step = 0;
+      statusText = "Playing: " + tr.title + " (" + tr.bpm + " BPM)";
+      cardEls[tr.id].classList.add("active");
+      var ms = (60000 / tr.bpm) / 2; // 8th-note steps
+      function tick() {
+        if (!current) return;
+        var bar = Math.floor(step / 8) % tr.chords.length;
+        var sb = step % 8;
+        var chord = tr.chords[bar];
+        if (!muted.lead && sb % 2 === 0) {
+          var mIdx = Math.floor(step / 2) % tr.mel.length;
+          tone(tr.lead, nf(tr.mel[mIdx]), (ms / 1000) * 1.75, 0.16);
+        }
+        if (!muted.arp) {
+          tone(tr.arp, nf(chord[sb % chord.length]), (ms / 1000) * 0.72, 0.08);
+        }
+        if (!muted.bass && (sb === 0 || sb === 4)) {
+          tone("triangle", nf(chord[0]) * 0.5, (ms / 1000) * 2.6, 0.24);
+        }
+        if (!muted.drums && tr.drums) {
+          if (sb === 0 || sb === 4) kick();
+          if (sb === 2 || sb === 6) hat(0.14);
+          else hat(0.06);
+        }
+        step++;
+      }
+      tick();
+      timer = setInterval(tick, ms);
+    }
+
+    var wrap = document.getElementById("tracks");
+    TRACKS.forEach(function (tr) {
+      var b = document.createElement("button");
+      b.className = "card";
+      b.style.setProperty("--c", tr.color);
+      b.innerHTML = "<div class=\"meta\"><span>" + tr.tag + "</span><span>▶</span></div>" +
+                    "<div><div class=\"title\">" + tr.title + "</div><div class=\"sub\">" + tr.sub + "</div></div>";
+      b.addEventListener("click", function () {
+        if (current && current.id === tr.id) stop();
+        else playTrack(tr);
+      });
+      wrap.appendChild(b);
+      cardEls.push(b);
+    });
+
+    document.querySelectorAll(".tog").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ch = btn.getAttribute("data-ch");
+        muted[ch] = !muted[ch];
+        btn.classList.toggle("on", !muted[ch]);
+      });
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", stop);
+
+    function draw() {
+      var w = canvas.width, h = canvas.height;
+      g.fillStyle = "#090c12"; g.fillRect(0, 0, w, h);
+      var barCol = current ? current.color : "#a855f7";
+      if (analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        var n = 40, bw = (w - 16) / n;
+        for (var i = 0; i < n; i++) {
+          var v = freqData[i] / 255;
+          var bh = Math.max(2, v * (h - 22));
+          g.fillStyle = barCol;
+          g.fillRect(8 + i * bw, h - 4 - bh, Math.max(2, bw - 3), bh);
+        }
+      }
+      g.fillStyle = "#cbd5e1";
+      g.font = "bold 11px system-ui, sans-serif";
+      g.fillText(statusText, 10, 15);
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+  </script>
+</body>
+</html>

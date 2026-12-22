@@ -3,7 +3,7 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 9 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 86% off $71.91 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[Get All 10 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 87% off $79.90 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
 **[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
@@ -87,6 +87,14 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 ---
 
+### 10. 12 Seamless Retro RPG & Chiptune Music Loops (BGM Pack)
+![12 Seamless Retro RPG & Chiptune Music Loops](assets/bgm_cover_full.gif)
+* **12 stereo 44.1 kHz 16-bit WAV seamless loops:** Title, Overworld, Town, Forest, Shop, Dungeon, Cave, Battle, Boss, Tension, Victory Fanfare & Game Over (`12.3s–22.9s`, `0.000000` seam delta, circular delay tails)
+* Includes drop-in Godot 4 crossfade manager (`godot4_bgm_manager.gd`), `bgm_manifest.json`, and Commercial Royalty-Free License
+* [Play Live WebAudio Jukebox](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-bgm-jukebox/) • [Free 3 CC0 Loops & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/12-retro-rpg-chiptune-music-loops)
+
+---
+
 ## 100% Free Browser Tools & CC0 Packs
 
 ### PixelOutline & Palette Lab (100% Free)
@@ -113,6 +121,11 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![FREE 30 Retro Chiptune Game SFX (CC0)](assets/sfx_cover_free.gif)
 * **30 CC0 1.0 WAV files** (5 per category: UI, Combat, Magic, Loot, Movement, Explosions/FX), peak-normalized `-1.5 dBFS`, plus `godot4_sfx_helper.gd` and live browser WebAudio soundboard
 * [Play Soundboard](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-sfx-soundboard/) • [Download Free on itch.io](https://hiirokishi.itch.io/free-30-retro-game-sfx-cc0)
+
+### FREE 3 Retro RPG & Chiptune Music Loops (CC0 1.0 Public Domain)
+![FREE 3 Retro RPG & Chiptune Music Loops (CC0)](assets/bgm_cover_free.gif)
+* **3 CC0 1.0 stereo WAV loops:** Overworld (`G Major 132 BPM`), Dungeon (`A Minor 110 BPM`), Battle (`D Minor 148 BPM`), `godot4_bgm_manager.gd`, and live multi-channel WebAudio Jukebox
+* [Play Jukebox](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-bgm-jukebox/) • [Download Free on itch.io](https://hiirokishi.itch.io/free-3-retro-rpg-music-loops-cc0)
 
 ---
 
