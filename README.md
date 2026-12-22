@@ -3,7 +3,7 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 8 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 84% off $63.92 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[Get All 9 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 86% off $71.91 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
 **[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
@@ -79,6 +79,14 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 ---
 
+### 9. 150+ Retro Chiptune & 16-Bit Game SFX Pack
+![150+ Retro Chiptune & 16-Bit Game SFX Pack](assets/sfx_cover_full.gif)
+* **150 distinct 44.1 kHz 16-bit mono WAV SFX** across 6 folders (25 each): `01_UI_Menus`, `02_Combat_Weapons`, `03_Magic_Spells`, `04_Loot_Pickups`, `05_Platformer_Movement`, `06_Explosions_Retro_FX`
+* Peak-normalized `-1.5 dBFS`, zero clicks, zero DC offset, plus `godot4_sfx_helper.gd`, `sfx_manifest.json`, and Commercial Royalty-Free License
+* [Play Live WebAudio Soundboard](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-sfx-soundboard/) • [Free 30 CC0 Sample & Full Pack on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/150-retro-chiptune-game-sfx-pack)
+
+---
+
 ## 100% Free Browser Tools & CC0 Packs
 
 ### PixelOutline & Palette Lab (100% Free)
@@ -100,6 +108,11 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![FREE 6 Animated Pixel RPG Monsters & Heroes (CC0)](assets/rpg_sprites_free_cover.gif)
 * **26 CC0 1.0 files / 72 frames:** Knight, Mage, Slime, Goblin, Skeleton & Bat with 12 frames each (`Idle`, `Walk`, `Attack`), preview GIFs, and 6 Godot 4 `SpriteFrames` (`.tres`) resources
 * [Download Free on itch.io](https://hiirokishi.itch.io/free-6-animated-rpg-sprites-cc0)
+
+### FREE 30 Retro Chiptune Game SFX (CC0 1.0 Public Domain)
+![FREE 30 Retro Chiptune Game SFX (CC0)](assets/sfx_cover_free.gif)
+* **30 CC0 1.0 WAV files** (5 per category: UI, Combat, Magic, Loot, Movement, Explosions/FX), peak-normalized `-1.5 dBFS`, plus `godot4_sfx_helper.gd` and live browser WebAudio soundboard
+* [Play Soundboard](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-sfx-soundboard/) • [Download Free on itch.io](https://hiirokishi.itch.io/free-30-retro-game-sfx-cc0)
 
 ---
 

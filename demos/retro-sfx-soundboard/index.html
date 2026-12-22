@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Chiptune SFX Soundboard — Indie Pixel Studio</title>
+  <style>
+    :root {
+      --bg: #0c0f16;
+      --panel: #141925;
+      --border: #273249;
+      --text: #e6ebf5;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --purple: #9333ea;
+      --pink: #db2777;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      width: 100%; max-width: 920px; height: 100%; max-height: 560px;
+      margin: 0 auto;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand h1 { margin: 0; font-size: 16.5px; letter-spacing: -0.2px; }
+    .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      white-space: nowrap;
+    }
+    .scope-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 10px;
+    }
+    #scope {
+      flex: 1; height: 64px; background: #090c12; border: 1px solid #1f293d; border-radius: 7px;
+      display: block;
+    }
+    .controls {
+      width: 225px; display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: var(--muted);
+    }
+    .ctrl-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ctrl-line input[type=range] { width: 118px; accent-color: var(--amber); cursor: pointer; }
+    .rand-btn {
+      margin-top: 2px; padding: 5px 8px; border-radius: 6px; border: 1px solid #3f4f72;
+      background: #1d2538; color: #f8fafc; font-weight: 700; font-size: 11px; cursor: pointer;
+    }
+    .rand-btn:hover { background: #26314a; border-color: var(--amber); }
+    .pads {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      min-height: 0;
+    }
+    .pad {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 9px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .pad::before {
+      content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+      background: var(--c, var(--amber));
+    }
+    .pad:hover { border-color: var(--c, var(--amber)); background: #1a2233; }
+    .pad.playing { transform: scale(0.97); border-color: #fff; background: #232e47; }
+    .pad .cat { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--c, var(--amber)); }
+    .pad .name { font-size: 12.5px; font-weight: 700; color: #f8fafc; }
+    .pad .key { font-size: 9.5px; color: var(--muted); }
+    .cta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(219, 39, 119, 0.16));
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .cta-bar span { font-size: 11px; color: #e2e8f0; }
+    .cta-btns { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .cta {
+      padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      text-decoration: none; white-space: nowrap; border: 1px solid transparent;
+    }
+    .cta-main { background: var(--amber); color: #111827; }
+    .cta-bundle { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: #c084fc; }
+    .cta-free { background: #162432; color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">
+        <h1>Retro Chiptune SFX Soundboard — Live WebAudio Preview</h1>
+        <p>Click any pad or press keys (1–4, Q–R, A–F, Z–V). Instant synthesis — zero downloads needed.</p>
+      </div>
+      <div class="badge">16 / 150+ SFX PREVIEW • ZERO AI</div>
+    </div>
+
+    <div class="scope-row">
+      <canvas id="scope" width="640" height="64"></canvas>
+      <div class="controls">
+        <div class="ctrl-line"><span>Volume</span><input id="vol" type="range" min="0" max="1" step="0.02" value="0.55"></div>
+        <div class="ctrl-line"><span>Pitch Shift</span><input id="pitch" type="range" min="0.6" max="1.6" step="0.05" value="1.0"></div>
+        <button class="rand-btn" id="randBtn">Surprise / Random Retro FX</button>
+      </div>
+    </div>
+
+    <div class="pads" id="pads"></div>
+
+    <div class="cta-bar">
+      <span><strong>Download WAVs:</strong> 44.1 kHz 16-bit mono + Godot 4 helper</span>
+      <div class="cta-btns">
+        <a class="cta cta-free" href="https://hiirokishi.itch.io/free-30-retro-game-sfx-cc0" target="_blank" rel="noopener">Free 30 CC0</a>
+        <a class="cta cta-main" href="https://hiirokishi.itch.io/150-retro-chiptune-game-sfx-pack" target="_blank" rel="noopener">150+ WAVs ($2.95)</a>
+        <a class="cta cta-bundle" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 9 Packs ($9.99 · Save 86%)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var ctx = null, analyser = null, masterGain = null, dataArr = null;
+    var lastLabel = "Ready — click any pad";
+    var volEl = document.getElementById("vol");
+    var pitchEl = document.getElementById("pitch");
+    var canvas = document.getElementById("scope");
+    var g = canvas.getContext("2d");
+
+    function ensureAudio() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = parseFloat(volEl.value);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 1024;
+        dataArr = new Uint8Array(analyser.frequencyBinCount);
+        masterGain.connect(analyser);
+        analyser.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      masterGain.gain.value = parseFloat(volEl.value);
+    }
+
+    volEl.addEventListener("input", function () {
+      if (masterGain) masterGain.gain.value = parseFloat(volEl.value);
+    });
+
+    function tone(type, f0, f1, dur, delay, amp) {
+      var p = parseFloat(pitchEl.value);
+      var t = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator();
+      var eg = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(Math.max(30, f0 * p), t);
+      if (f1 && f1 !== f0) {
+        o.frequency.exponentialRampToValueAtTime(Math.max(30, f1 * p), t + dur);
+      }
+      eg.gain.setValueAtTime(0.0001, t);
+      eg.gain.linearRampToValueAtTime(amp || 0.45, t + 0.005);
+      eg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(eg);
+      eg.connect(masterGain);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    }
+
+    function noise(dur, delay, cutoff, amp) {
+      var len = Math.max(64, Math.floor(ctx.sampleRate * dur));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      var filt = ctx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.value = (cutoff || 2200) * parseFloat(pitchEl.value);
+      var eg = ctx.createGain();
+      var t = ctx.currentTime + (delay || 0);
+      eg.gain.setValueAtTime(amp || 0.5, t);
+      eg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(filt);
+      filt.connect(eg);
+      eg.connect(masterGain);
+      src.start(t);
+      src.stop(t + dur + 0.02);
+    }
+
+    var SOUNDS = [
+      { key: "1", cat: "UI", name: "Crisp Click", color: "#38bdf8", fn: function () { tone("square", 1250, 560, 0.06, 0, 0.35); noise(0.025, 0, 4800, 0.2); } },
+      { key: "2", cat: "UI", name: "Confirm Chime", color: "#38bdf8", fn: function () { tone("square", 523, 523, 0.08, 0, 0.32); tone("square", 784, 784, 0.16, 0.07, 0.38); } },
+      { key: "3", cat: "UI", name: "Error Buzz", color: "#38bdf8", fn: function () { tone("sawtooth", 175, 165, 0.09, 0, 0.42); tone("sawtooth", 142, 132, 0.15, 0.11, 0.45); } },
+      { key: "4", cat: "UI", name: "Achievement", color: "#38bdf8", fn: function () { tone("square", 392, 392, 0.08, 0, 0.3); tone("square", 523, 523, 0.08, 0.08, 0.33); tone("square", 659, 659, 0.08, 0.16, 0.35); tone("triangle", 784, 784, 0.26, 0.24, 0.48); } },
+
+      { key: "Q", cat: "Combat", name: "Sword Slash", color: "#f87171", fn: function () { noise(0.16, 0, 3200, 0.48); tone("sawtooth", 1200, 310, 0.12, 0, 0.25); } },
+      { key: "W", cat: "Combat", name: "Laser Pistol", color: "#f87171", fn: function () { tone("square", 1950, 210, 0.18, 0, 0.4); } },
+      { key: "E", cat: "Combat", name: "Parry Ring", color: "#f87171", fn: function () { tone("triangle", 1380, 1280, 0.26, 0, 0.45); tone("square", 2070, 1980, 0.18, 0, 0.2); } },
+      { key: "R", cat: "Combat", name: "Hammer Slam", color: "#f87171", fn: function () { tone("sine", 160, 42, 0.32, 0, 0.72); noise(0.24, 0, 1100, 0.55); } },
+
+      { key: "A", cat: "Magic", name: "Fireball Cast", color: "#c084fc", fn: function () { noise(0.36, 0, 1450, 0.52); tone("sawtooth", 170, 420, 0.28, 0, 0.28); } },
+      { key: "S", cat: "Magic", name: "Ice Shard", color: "#c084fc", fn: function () { tone("triangle", 1980, 1520, 0.2, 0, 0.36); noise(0.12, 0, 5600, 0.32); } },
+      { key: "D", cat: "Magic", name: "Heal Chime", color: "#c084fc", fn: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone("sine", f, f, 0.18, i * 0.075, 0.38); }); } },
+      { key: "F", cat: "Magic", name: "Teleport", color: "#c084fc", fn: function () { tone("triangle", 180, 1540, 0.32, 0, 0.42); tone("sine", 360, 2200, 0.24, 0.05, 0.25); } },
+
+      { key: "Z", cat: "Loot / FX", name: "Coin Pickup", color: "#f59e0b", fn: function () { tone("square", 988, 988, 0.06, 0, 0.34); tone("square", 1319, 1319, 0.2, 0.06, 0.38); } },
+      { key: "X", cat: "Loot / FX", name: "Level Up!", color: "#f59e0b", fn: function () { [523, 659, 784, 1046].forEach(function (f, i) { tone("square", f, f, i === 3 ? 0.26 : 0.07, i * 0.065, 0.34); }); } },
+      { key: "C", cat: "Loot / FX", name: "Jump / Dash", color: "#10b981", fn: function () { tone("square", 220, 740, 0.16, 0, 0.38); } },
+      { key: "V", cat: "Loot / FX", name: "Explosion!", color: "#fb923c", fn: function () { noise(0.5, 0, 1350, 0.65); tone("sine", 130, 32, 0.44, 0, 0.72); } }
+    ];
+
+    var padsEl = document.getElementById("pads");
+    var padEls = {};
+
+    function trigger(s) {
+      ensureAudio();
+      s.fn();
+      lastLabel = s.cat + "  •  " + s.name;
+      var el = padEls[s.key];
+      if (el) {
+        el.classList.add("playing");
+        setTimeout(function () { el.classList.remove("playing"); }, 120);
+      }
+    }
+
+    SOUNDS.forEach(function (s) {
+      var b = document.createElement("button");
+      b.className = "pad";
+      b.style.setProperty("--c", s.color);
+      b.innerHTML = "<span class=\"cat\">" + s.cat + "</span><span class=\"name\">" + s.name + "</span><span class=\"key\">Key [" + s.key + "]</span>";
+      b.addEventListener("click", function () { trigger(s); });
+      padsEl.appendChild(b);
+      padEls[s.key] = b;
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.repeat) return;
+      var k = e.key.toUpperCase();
+      for (var i = 0; i < SOUNDS.length; i++) {
+        if (SOUNDS[i].key === k) { trigger(SOUNDS[i]); break; }
+      }
+    });
+
+    document.getElementById("randBtn").addEventListener("click", function () {
+      ensureAudio();
+      var waves = ["square", "sawtooth", "triangle", "sine"];
+      var w = waves[Math.floor(Math.random() * waves.length)];
+      var f0 = 160 + Math.random() * 1400;
+      var f1 = 90 + Math.random() * 1600;
+      var dur = 0.1 + Math.random() * 0.28;
+      tone(w, f0, f1, dur, 0, 0.42);
+      if (Math.random() > 0.45) noise(dur * 0.7, 0, 800 + Math.random() * 3200, 0.28);
+      lastLabel = "Random  •  " + w + " " + Math.round(f0) + "→" + Math.round(f1) + "Hz";
+    });
+
+    function drawScope() {
+      var w = canvas.width, h = canvas.height;
+      g.fillStyle = "#090c12";
+      g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#1c2638";
+      g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+
+      g.strokeStyle = "#f59e0b";
+      g.lineWidth = 2;
+      g.beginPath();
+      if (analyser && dataArr) {
+        analyser.getByteTimeDomainData(dataArr);
+        var slice = w / dataArr.length;
+        for (var i = 0; i < dataArr.length; i++) {
+          var v = dataArr[i] / 128.0;
+          var y = (v * h) / 2;
+          if (i === 0) g.moveTo(0, y);
+          else g.lineTo(i * slice, y);
+        }
+      } else {
+        g.moveTo(0, h / 2); g.lineTo(w, h / 2);
+      }
+      g.stroke();
+
+      g.fillStyle = "#94a3b8";
+      g.font = "bold 11px system-ui, sans-serif";
+      g.fillText(lastLabel, 10, 15);
+      requestAnimationFrame(drawScope);
+    }
+    drawScope();
+  })();
+  </script>
+</body>
+</html>
