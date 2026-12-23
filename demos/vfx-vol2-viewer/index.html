@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Spells &amp; Boss VFX Vol. 2 — Live Viewer</title>
+  <style>
+    :root { --bg:#0c0f16; --panel:#141925; --border:#273249; --text:#e6ebf5; --muted:#94a3b8; --pink:#ec4899; --purple:#9333ea; --emerald:#10b981; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+    .app { width:100%; max-width:920px; height:100%; max-height:560px; margin:0 auto; padding:11px 14px 10px; display:flex; flex-direction:column; gap:8px; }
+    .top { display:flex; align-items:center; justify-content:space-between; }
+    .top h1 { margin:0; font-size:16px; }
+    .top p { margin:1px 0 0; font-size:11px; color:var(--muted); }
+    .badge { font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fbcfe8; background:rgba(236,72,153,0.16); border:1px solid rgba(236,72,153,0.45); white-space:nowrap; }
+    .main { flex:1; display:grid; grid-template-columns:1fr 270px; gap:10px; min-height:0; }
+    .stage-wrap { background:var(--panel); border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; position:relative; }
+    canvas { image-rendering:pixelated; image-rendering:crisp-edges; background:#090c12; border:1px solid #26314a; border-radius:8px; }
+    .stage-bar { display:flex; align-items:center; gap:12px; margin-top:8px; font-size:11px; color:var(--muted); }
+    .stage-bar input[type=range] { width:92px; accent-color:var(--pink); cursor:pointer; }
+    .list { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:5px; overflow:auto; }
+    .item { border:1px solid #29354d; background:#182032; color:#e2e8f0; border-radius:7px; padding:6px 7px; font-size:10.5px; font-weight:600; text-align:left; cursor:pointer; }
+    .item:hover { border-color:var(--pink); }
+    .item.active { border-color:#f9a8d4; background:#301a3a; color:#fdf2f8; }
+    .cta-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(135deg,rgba(147,51,234,0.28),rgba(236,72,153,0.2)); border:1px solid rgba(232,121,249,0.6); border-radius:9px; padding:7px 10px; }
+    .cta-bar span { font-size:11px; color:#f1f5f9; }
+    .cta-btns { display:flex; gap:6px; }
+    .cta { padding:6px 10px; border-radius:6px; font-size:11px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .cta-free { background:#162432; color:#6ee7b7; border:1px solid rgba(16,185,129,0.45); }
+    .cta-main { background:var(--pink); color:#fff; }
+    .cta-flash { background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; border:1px solid #f0abfc; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div>
+        <h1>Magic Spells &amp; Boss VFX Vol. 2 — Live Pixel Viewer</h1>
+        <p>12 real 48×48 12-frame pixel sheets (strict binary alpha). Click any spell to inspect live!</p>
+      </div>
+      <div class="badge">12 / 120+ SHEETS • ZERO AI</div>
+    </div>
+
+    <div class="main">
+      <div class="stage-wrap">
+        <canvas id="cv" width="288" height="288"></canvas>
+        <div class="stage-bar">
+          <strong id="lbl" style="color:#f8fafc;">Meteor Strike</strong>
+          <span>FPS <input id="fps" type="range" min="4" max="24" value="12"></span>
+          <span>Zoom <input id="zoom" type="range" min="2" max="6" value="5"></span>
+          <span id="fnum">1/12</span>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div class="cta-bar">
+      <span><strong>FLASH SALE:</strong> All 11 Tools &amp; Packs through Dec 31</span>
+      <div class="cta-btns">
+        <a class="cta cta-free" href="https://hiirokishi.itch.io/free-12-pixel-magic-vfx-vol2-cc0" target="_blank" rel="noopener">Free 12 CC0</a>
+        <a class="cta cta-main" href="https://hiirokishi.itch.io/120-pixel-magic-boss-vfx-vol2" target="_blank" rel="noopener">120+ Pack ($2.95)</a>
+        <a class="cta cta-flash" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 11 — $5.99 (Save 93%!)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var SPELLS = [
+      ["meteor_strike", "Meteor Strike"],
+      ["arcane_rune_circle", "Arcane Rune"],
+      ["chain_lightning_arc", "Chain Lightning"],
+      ["black_hole_vortex", "Black Hole"],
+      ["holy_judgment_pillar", "Holy Judgment"],
+      ["ice_nova_spikes", "Ice Nova"],
+      ["poison_cloud_burst", "Poison Cloud"],
+      ["fire_tornado", "Fire Tornado"],
+      ["shield_aegis_dome", "Aegis Shield"],
+      ["dragon_breath_cone", "Dragon Breath"],
+      ["shadow_claw_rend", "Shadow Claw"],
+      ["level_up_aura", "Level-Up Aura"]
+    ];
+    var imgs = {};
+    var current = 0, frame = 0, lastT = 0;
+    var cv = document.getElementById("cv"), g = cv.getContext("2d");
+    var fpsEl = document.getElementById("fps"), zoomEl = document.getElementById("zoom");
+    var lbl = document.getElementById("lbl"), fnum = document.getElementById("fnum");
+    var listEl = document.getElementById("list");
+    var btns = [];
+
+    SPELLS.forEach(function (s, idx) {
+      var im = new Image();
+      im.src = "sprites/" + s[0] + ".png";
+      imgs[s[0]] = im;
+      var b = document.createElement("button");
+      b.className = "item" + (idx === 0 ? " active" : "");
+      b.textContent = s[1];
+      b.addEventListener("click", function () {
+        current = idx; frame = 0;
+        lbl.textContent = s[1];
+        btns.forEach(function (x, j) { x.classList.toggle("active", j === idx); });
+      });
+      listEl.appendChild(b);
+      btns.push(b);
+    });
+
+    function loop(ts) {
+      var fps = parseInt(fpsEl.value, 10);
+      if (ts - lastT >= 1000 / fps) {
+        frame = (frame + 1) % 12;
+        lastT = ts;
+      }
+      var z = parseInt(zoomEl.value, 10);
+      var drawSize = 48 * z;
+      g.fillStyle = "#090c12";
+      g.fillRect(0, 0, cv.width, cv.height);
+      // Subtle pixel grid bg
+      g.fillStyle = "#111622";
+      for (var y = 0; y < cv.height; y += 16) {
+        for (var x = (y / 16) % 2 ? 16 : 0; x < cv.width; x += 32) {
+          g.fillRect(x, y, 16, 16);
+        }
+      }
+      var im = imgs[SPELLS[current][0]];
+      if (im && im.complete && im.naturalWidth > 0) {
+        g.imageSmoothingEnabled = false;
+        var ox = Math.floor((cv.width - drawSize) / 2);
+        var oy = Math.floor((cv.height - drawSize) / 2);
+        g.drawImage(im, frame * 48, 0, 48, 48, ox, oy, drawSize, drawSize);
+      }
+      fnum.textContent = (frame + 1) + "/12";
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>

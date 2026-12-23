@@ -3,7 +3,7 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[Get All 10 Tools & Asset Packs — $9.99 Winter Mega-Bundle (Save 87% off $79.90 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[FLASH SALE: Get All 11 Tools & Asset Packs — $5.99 Winter Mega-Bundle (Save 93% off $87.89 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
 **[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
@@ -95,6 +95,13 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 
 ---
 
+### 11. 120+ Pixel-Art Magic Spells & Boss VFX Pack (Vol. 2)
+![120+ Pixel-Art Magic Spells & Boss VFX (Vol. 2)](assets/vfx_vol2_cover_full.gif)
+* **374 files:** 12 distinct `48×48` 12-frame spells & boss attacks (`Meteor Strike`, `Arcane Rune Circle`, `Chain Lightning Arc`, `Black Hole Vortex`, `Holy Judgment Pillar`, `Ice Nova Spikes`, `Poison Cloud Burst`, `Fire Tornado`, `Shield Aegis Dome`, `Dragon Breath Cone`, `Shadow Claw Rend`, `Level-Up Aura`) × 10 palettes = 120 binary-alpha PNG strips, 120 Godot 4 `SpriteFrames` (`.tres`), 120 Atlas JSON, 12 GIFs
+* [Open Live Spell Viewer](https://hiirokishi.github.io/indie-pixel-studio/demos/vfx-vol2-viewer/) • [Free 12 CC0 Spells & Full Vol. 2 on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/120-pixel-magic-boss-vfx-vol2)
+
+---
+
 ## 100% Free Browser Tools & CC0 Packs
 
 ### PixelOutline & Palette Lab (100% Free)
@@ -126,6 +133,11 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![FREE 3 Retro RPG & Chiptune Music Loops (CC0)](assets/bgm_cover_free.gif)
 * **3 CC0 1.0 stereo WAV loops:** Overworld (`G Major 132 BPM`), Dungeon (`A Minor 110 BPM`), Battle (`D Minor 148 BPM`), `godot4_bgm_manager.gd`, and live multi-channel WebAudio Jukebox
 * [Play Jukebox](https://hiirokishi.github.io/indie-pixel-studio/demos/retro-bgm-jukebox/) • [Download Free on itch.io](https://hiirokishi.itch.io/free-3-retro-rpg-music-loops-cc0)
+
+### FREE 12 Pixel-Art Magic Spells & Boss VFX (CC0 1.0 Public Domain)
+![FREE 12 Pixel-Art Magic Spells & Boss VFX (CC0)](assets/vfx_vol2_cover_free.gif)
+* **50 CC0 1.0 files:** 12 signature-palette `48×48` 12-frame spell & boss VFX PNG strips, 12 Godot 4 `.tres`, 12 Atlas JSON, 12 GIFs
+* [Open Live Spell Viewer](https://hiirokishi.github.io/indie-pixel-studio/demos/vfx-vol2-viewer/) • [Download Free on itch.io](https://hiirokishi.itch.io/free-12-pixel-magic-vfx-vol2-cc0)
 
 ---
 
