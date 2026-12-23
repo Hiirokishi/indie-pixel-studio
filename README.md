@@ -3,8 +3,8 @@
 Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asset packs built for indie game developers, **Godot 4**, **Tiled**, **Unity**, and **Aseprite** workflows—with zero generative AI.
 
 **[Launch Free Live Browser Tools (GitHub Pages)](https://hiirokishi.github.io/indie-pixel-studio/)**
-**[FLASH SALE: Get All 11 Tools & Asset Packs — $5.99 Winter Mega-Bundle (Save 93% off $87.89 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
-**[63% OFF Winter Launch Sale ($2.95 Each)](https://itch.io/s/240476/winter-launch-sale)**
+**[FLASH SALE: Get All 13 Tools, Packs & Godot 4 RPG Template — $5.99 (Save 94% off $110.87 on itch.io)](https://itch.io/s/240510/indie-pixel-studio-bundle)**
+**[63% OFF Winter Launch Sale ($2.95–$5.54)](https://itch.io/s/240476/winter-launch-sale)**
 
 ---
 
@@ -99,6 +99,22 @@ Zero-dependency, 100% offline procedural pixel-art dev tools and game-ready asse
 ![120+ Pixel-Art Magic Spells & Boss VFX (Vol. 2)](assets/vfx_vol2_cover_full.gif)
 * **374 files:** 12 distinct `48×48` 12-frame spells & boss attacks (`Meteor Strike`, `Arcane Rune Circle`, `Chain Lightning Arc`, `Black Hole Vortex`, `Holy Judgment Pillar`, `Ice Nova Spikes`, `Poison Cloud Burst`, `Fire Tornado`, `Shield Aegis Dome`, `Dragon Breath Cone`, `Shadow Claw Rend`, `Level-Up Aura`) × 10 palettes = 120 binary-alpha PNG strips, 120 Godot 4 `SpriteFrames` (`.tres`), 120 Atlas JSON, 12 GIFs
 * [Open Live Spell Viewer](https://hiirokishi.github.io/indie-pixel-studio/demos/vfx-vol2-viewer/) • [Free 12 CC0 Spells & Full Vol. 2 on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/120-pixel-magic-boss-vfx-vol2)
+
+---
+
+### 12. RetroSynth Forge — 8-Bit & 16-Bit SFX + Chiptune Loop Studio (Tool #4)
+![RetroSynth Forge](assets/retrosynth_cover.gif)
+* 12 1-click presets, `Mutate`/`Randomize`, 7 waveforms, vibrato/bitcrush/LPF/echo, live oscilloscope, **16-step 4-channel Chiptune Loop Sequencer**
+* Free 44.1 kHz WAV export; Pro unlocks **8-Variation Batch ZIP**, **Seamless Stereo Loop WAV export**, and **Godot 4 `.gd` helper**
+* [Launch Free Demo](https://hiirokishi.github.io/indie-pixel-studio/demos/retrosynth-forge/) • [Pro Edition on itch.io ($2.95 — 63% OFF)](https://hiirokishi.itch.io/retrosynth-forge)
+
+---
+
+### 13. Godot 4 Top-Down Action RPG & Dungeon Starter Template (Flagship)
+![Godot 4 Action RPG Template](assets/rpg_template_cover.gif)
+* **Verified headless in Godot `4.3.stable` (`BOOT_EXIT=0`):** press F5 to play immediately!
+* Modular GDScript (`GameState`, `AudioManager`, `Player`, `Enemy`, `SpellProjectile`, `LootPickup`, `HUD`, `DungeonArena`), 8-way move + dash w/ i-frames, sword slash + knockback, animated Magic VFX Vol. 2 spell, chase AI, waves/XP/loot, pooled SFX + seamless Dungeon BGM, and **3 CC0 Godot 4 2D Shaders** (`godot4-shaders/`)
+* [Play HTML5 Arena Preview](https://hiirokishi.github.io/indie-pixel-studio/demos/rpg-template-demo/) • [Full Template on itch.io ($5.54 — 63% OFF)](https://hiirokishi.itch.io/godot4-action-rpg-starter-template)
 
 ---
 

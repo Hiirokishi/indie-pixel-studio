@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Godot 4 Action RPG Template — Playable Arena Preview</title>
+  <style>
+    :root { --bg:#0b0e16; --panel:#131926; --border:#27344d; --amber:#f59e0b; --purple:#9333ea; --pink:#ec4899; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; width:100%; height:100%; background:var(--bg); color:#e6ecf7; font-family:system-ui,-apple-system,sans-serif; overflow:hidden; }
+    .app { width:100%; max-width:920px; height:100%; max-height:560px; margin:0 auto; padding:9px 12px; display:flex; flex-direction:column; gap:7px; }
+    .top { display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+    .top strong { font-size:15px; }
+    canvas { width:100%; flex:1; min-height:0; background:#141622; border:2px solid #2b3854; border-radius:9px; image-rendering:pixelated; display:block; }
+    .cta { display:flex; justify-content:space-between; align-items:center; gap:8px; background:linear-gradient(135deg,rgba(147,51,234,0.26),rgba(236,72,153,0.18)); border:1px solid rgba(232,121,249,0.55); border-radius:8px; padding:6px 10px; font-size:11px; }
+    .btn { padding:6px 10px; border-radius:6px; font-weight:700; text-decoration:none; font-size:11px; white-space:nowrap; }
+    .btn-a { background:var(--amber); color:#111827; }
+    .btn-b { background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; border:1px solid #f0abfc; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div><strong>Godot 4 Action RPG Template</strong> <span style="color:#94a3b8;font-size:11.5px;">— WASD Move · Space Slash · K Spell · Shift Dash</span></div>
+      <div id="hud" style="font-family:monospace;font-size:12px;color:#fde68a;">HP 100 · MP 50 · WAVE 1 · COINS 0</div>
+    </div>
+    <canvas id="cv" width="640" height="360"></canvas>
+    <div class="cta">
+      <span>Playable preview using the exact same sprites, VFX &amp; mechanics as the full <strong>Godot 4.3 project</strong>!</span>
+      <div style="display:flex;gap:6px;">
+        <a class="btn btn-a" href="https://hiirokishi.itch.io/godot4-action-rpg-starter-template" target="_blank" rel="noopener">Template ($5.54)</a>
+        <a class="btn btn-b" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 13 Packs — $5.99 (Save 94%!)</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var cv = document.getElementById("cv"), g = cv.getContext("2d");
+    var hud = document.getElementById("hud");
+    g.imageSmoothingEnabled = false;
+    function loadImg(src) { var im = new Image(); im.src = src; return im; }
+    var imgKnight = loadImg("sprites/hero_knight_16x16.png");
+    var imgSlime = loadImg("sprites/slime_16x16.png");
+    var imgGoblin = loadImg("sprites/goblin_16x16.png");
+    var imgSkel = loadImg("sprites/skeleton_16x16.png");
+    var imgSpell = loadImg("sprites/arcane_rune_circle.png");
+    var imgCoin = loadImg("sprites/gold_coins.png");
+    var imgPillar = loadImg("sprites/stone_pillar_16x16.png");
+    var imgChest = loadImg("sprites/chest_closed_16x16.png");
+
+    var keys = {}, actx = null;
+    function beep(f0, f1, dur) {
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        var o = actx.createOscillator(), gn = actx.createGain(), t = actx.currentTime;
+        o.type = "square"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+        gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(gn); gn.connect(actx.destination); o.start(t); o.stop(t + dur);
+      } catch (e) {}
+    }
+
+    var state = { hp:100, mp:50, coins:0, wave:1, kills:0, over:false };
+    var player = { x:320, y:180, fx:1, fy:0, atk:0, spellCd:0, dash:0, dashCd:0, inv:0, anim:0 };
+    var enemies = [], spells = [], loots = [], shake = 0, ticks = 0;
+
+    function spawnWave(w) {
+      state.wave = w;
+      var imgs = [imgSlime, imgGoblin, imgSkel];
+      var cnt = Math.min(10, 3 + w * 2);
+      for (var i = 0; i < cnt; i++) {
+        var ang = (Math.PI * 2 / cnt) * i;
+        enemies.push({ x:320 + Math.cos(ang)*210, y:180 + Math.sin(ang)*115, hp:35 + w*6, spd:36 + w*3, img:imgs[i%3], flash:0 });
+      }
+    }
+    spawnWave(1);
+
+    window.addEventListener("keydown", function (e) {
+      keys[e.code] = true;
+      if (state.over && e.code === "KeyR") { state = { hp:100, mp:50, coins:0, wave:1, kills:0, over:false }; player.x=320; player.y=180; enemies=[]; spells=[]; loots=[]; spawnWave(1); }
+      if (["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) >= 0) e.preventDefault();
+      if (!state.over && (e.code === "Space" || e.code === "KeyJ") && player.atk <= 0) {
+        player.atk = 0.25; beep(620, 180, 0.1);
+        var hx = player.x + player.fx * 22, hy = player.y + player.fy * 22;
+        enemies.forEach(function (en) {
+          if (Math.hypot(en.x - hx, en.y - hy) < 30) { en.hp -= 28; en.flash = 0.12; shake = 4; }
+        });
+      }
+      if (!state.over && e.code === "KeyK" && player.spellCd <= 0 && state.mp >= 12) {
+        state.mp -= 12; player.spellCd = 0.4; beep(440, 1280, 0.16);
+        spells.push({ x:player.x, y:player.y, dx:player.fx, dy:player.fy, life:1.4 });
+      }
+      if (!state.over && (e.code === "ShiftLeft" || e.code === "ShiftRight") && player.dashCd <= 0) {
+        player.dash = 0.16; player.dashCd = 0.65; player.inv = 0.22; beep(320, 740, 0.1);
+      }
+    });
+    window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+
+    function step() {
+      ticks++;
+      var dt = 1/60;
+      if (!state.over) {
+        state.mp = Math.min(50, state.mp + dt * 6);
+        player.atk = Math.max(0, player.atk - dt);
+        player.spellCd = Math.max(0, player.spellCd - dt);
+        player.dashCd = Math.max(0, player.dashCd - dt);
+        player.inv = Math.max(0, player.inv - dt);
+        var vx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+        var vy = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
+        if (vx || vy) { var l = Math.hypot(vx, vy); vx/=l; vy/=l; player.fx=vx; player.fy=vy; }
+        var spd = player.dash > 0 ? 250 : 118;
+        player.dash = Math.max(0, player.dash - dt);
+        player.x = Math.max(40, Math.min(600, player.x + (player.dash > 0 ? player.fx : vx) * spd * dt));
+        player.y = Math.max(40, Math.min(320, player.y + (player.dash > 0 ? player.fy : vy) * spd * dt));
+        spells.forEach(function (sp) { sp.x += sp.dx * 220 * dt; sp.y += sp.dy * 220 * dt; sp.life -= dt;
+          enemies.forEach(function (en) { if (Math.hypot(en.x - sp.x, en.y - sp.y) < 18) { en.hp -= 36; en.flash = 0.12; sp.life = 0; shake = 3; beep(240, 90, 0.08); } });
+        });
+        spells = spells.filter(function (sp) { return sp.life > 0; });
+        enemies.forEach(function (en) {
+          en.flash = Math.max(0, en.flash - dt);
+          var dx = player.x - en.x, dy = player.y - en.y, d = Math.hypot(dx, dy) || 1;
+          en.x += (dx / d) * en.spd * dt; en.y += (dy / d) * en.spd * dt;
+          if (d < 16 && player.inv <= 0) { state.hp = Math.max(0, state.hp - 12); player.inv = 0.55; shake = 6; beep(150, 60, 0.14); if (state.hp === 0) state.over = true; }
+          if (en.hp <= 0) { state.kills++; loots.push({ x:en.x, y:en.y }); }
+        });
+        enemies = enemies.filter(function (en) { return en.hp > 0; });
+        loots.forEach(function (lt) { if (Math.hypot(lt.x - player.x, lt.y - player.y) < 18) { state.coins += 5; lt.got = true; beep(988, 1319, 0.1); } });
+        loots = loots.filter(function (lt) { return !lt.got; });
+        if (enemies.length === 0) spawnWave(state.wave + 1);
+      }
+      shake = Math.max(0, shake - dt * 20);
+      g.save();
+      if (shake > 0) g.translate((Math.random()-0.5)*shake*2, (Math.random()-0.5)*shake*2);
+      g.fillStyle = "#181a27"; g.fillRect(0, 0, 640, 360);
+      for (var y = 28; y < 332; y += 32) for (var x = 28; x < 612; x += 32) {
+        g.fillStyle = (((x+y)/32)%2===0) ? "#23263a" : "#1f2234"; g.fillRect(x+1, y+1, 30, 30);
+      }
+      g.fillStyle = "#36344c"; g.fillRect(0,0,640,28); g.fillRect(0,332,640,28); g.fillRect(0,0,28,360); g.fillRect(612,0,28,360);
+      [[140,110],[500,110],[140,250],[500,250]].forEach(function (pt) { if (imgPillar.complete) g.drawImage(imgPillar, pt[0]-12, pt[1]-12, 24, 24); });
+      if (imgChest.complete) g.drawImage(imgChest, 308, 44, 24, 24);
+      loots.forEach(function (lt) { if (imgCoin.complete) g.drawImage(imgCoin, lt.x-8, lt.y-8 + Math.sin(ticks/10)*2, 16, 16); });
+      var f = Math.floor(ticks / 8) % 4;
+      enemies.forEach(function (en) {
+        if (en.flash > 0) { g.fillStyle = "#fff"; g.fillRect(en.x-10, en.y-10, 20, 20); }
+        else if (en.img.complete) g.drawImage(en.img, (4+f)*16, 0, 16, 16, en.x-12, en.y-12, 24, 24);
+      });
+      spells.forEach(function (sp) { if (imgSpell.complete) g.drawImage(imgSpell, (Math.floor(ticks/4)%12)*48, 0, 48, 48, sp.x-14, sp.y-14, 28, 28); });
+      if (player.atk > 0.08) { g.strokeStyle = "#fde68a"; g.lineWidth = 3; g.beginPath(); g.arc(player.x+player.fx*14, player.y+player.fy*14, 15, 0, Math.PI*2); g.stroke(); }
+      if (imgKnight.complete) g.drawImage(imgKnight, (player.atk>0?8+f:f)*16, 0, 16, 16, player.x-13, player.y-13, 26, 26);
+      if (state.over) { g.fillStyle = "rgba(8,10,16,0.82)"; g.fillRect(0,0,640,360); g.fillStyle="#fde68a"; g.font="bold 20px sans-serif"; g.fillText("YOU FELL! Press R to Restart", 182, 185); }
+      g.restore();
+      hud.textContent = "HP " + state.hp + " · MP " + Math.floor(state.mp) + " · WAVE " + state.wave + " · COINS " + state.coins;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+  </script>
+</body>
+</html>

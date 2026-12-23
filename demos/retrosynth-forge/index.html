@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroSynth Forge â€” 8-Bit &amp; 16-Bit SFX + Chiptune Loop Studio</title>
+  <style>
+    :root {
+      --bg:#0b0f17; --panel:#131926; --panel2:#192234; --border:#27344d;
+      --text:#e6ecf7; --muted:#94a3b8; --cyan:#38bdf8; --emerald:#10b981;
+      --amber:#f59e0b; --pink:#ec4899; --purple:#9333ea;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; height:100%; }
+    .app { max-width:1060px; margin:0 auto; padding:10px 14px 12px; display:flex; flex-direction:column; gap:9px; min-height:100%; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#0284c7,#10b981); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; color:#fff; }
+    .brand h1 { margin:0; font-size:17px; letter-spacing:-0.2px; }
+    .brand p { margin:0; font-size:11px; color:var(--muted); }
+    .tabs { display:flex; gap:6px; align-items:center; }
+    .tab { padding:6px 12px; border-radius:7px; border:1px solid var(--border); background:var(--panel); color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; }
+    .tab.active { background:#18304d; border-color:var(--cyan); color:#e0f2fe; }
+    .badge { font-size:10px; font-weight:800; padding:3px 9px; border-radius:999px; border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; background:rgba(56,189,248,0.12); }
+    .badge.pro { border-color:rgba(16,185,129,0.5); color:#6ee7b7; background:rgba(16,185,129,0.12); }
+    .grid { display:grid; grid-template-columns:190px 1fr 250px; gap:10px; flex:1; min-height:470px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:7px; }
+    .card h2 { margin:0 0 2px; font-size:11.5px; text-transform:uppercase; letter-spacing:0.6px; color:var(--muted); }
+    .presets { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+    .btn { padding:7px 9px; border-radius:7px; border:1px solid #30405d; background:var(--panel2); color:var(--text); font-size:11.5px; font-weight:700; cursor:pointer; transition:border-color 0.1s, background 0.1s; }
+    .btn:hover { border-color:var(--cyan); background:#1f2c44; }
+    .btn-cyan { background:#0284c7; border-color:#38bdf8; color:#fff; }
+    .btn-cyan:hover { background:#0369a1; }
+    .btn-green { background:#059669; border-color:#34d399; color:#fff; }
+    .btn-amber { background:#d97706; border-color:#fbbf24; color:#fff; }
+    .btn-flash { background:linear-gradient(135deg,var(--purple),var(--pink)); border-color:#f0abfc; color:#fff; text-decoration:none; display:inline-block; text-align:center; }
+    .pro-tag { font-size:9px; padding:1px 5px; border-radius:4px; background:rgba(245,158,11,0.2); color:#fde68a; border:1px solid rgba(245,158,11,0.45); margin-left:4px; }
+    #scope { width:100%; height:132px; background:#070a10; border:1px solid #1f2b42; border-radius:8px; display:block; }
+    .sliders { display:grid; grid-template-columns:1fr 1fr; gap:7px 14px; }
+    .sl { display:flex; flex-direction:column; gap:2px; font-size:11px; color:var(--muted); }
+    .sl-top { display:flex; justify-content:space-between; }
+    .sl-top span:last-child { color:#e2e8f0; font-family:ui-monospace,Consolas,monospace; font-size:10.5px; }
+    .sl input[type=range] { width:100%; accent-color:var(--cyan); cursor:pointer; margin:0; }
+    .wave-row { display:flex; gap:4px; flex-wrap:wrap; }
+    .wbtn { padding:4px 8px; border-radius:6px; border:1px solid #30405d; background:#151d2e; color:#cbd5e1; font-size:10.5px; font-weight:700; cursor:pointer; }
+    .wbtn.active { border-color:var(--emerald); background:rgba(16,185,129,0.2); color:#6ee7b7; }
+    .hidden { display:none !important; }
+    .seq-wrap { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .seq-top { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .seq-grid { display:flex; flex-direction:column; gap:6px; }
+    .seq-row { display:grid; grid-template-columns:86px repeat(16, 1fr); gap:4px; align-items:center; }
+    .seq-label { font-size:11px; font-weight:700; color:#cbd5e1; }
+    .step { height:38px; border-radius:6px; border:1px solid #2b3854; background:#141b2b; cursor:pointer; position:relative; }
+    .step.beat { border-color:#3a4b6e; }
+    .step.on { background:var(--c, var(--cyan)); border-color:#fff; }
+    .step.now { box-shadow:0 0 0 2px #fde047 inset; }
+    .cta-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(135deg,rgba(147,51,234,0.24),rgba(236,72,153,0.18)); border:1px solid rgba(232,121,249,0.55); border-radius:9px; padding:7px 11px; font-size:11.5px; }
+    .modal-bg { position:fixed; inset:0; background:rgba(5,8,14,0.82); display:flex; align-items:center; justify-content:center; z-index:50; }
+    .modal { background:#141b2a; border:1px solid #a855f7; border-radius:12px; padding:20px; max-width:420px; width:92%; text-align:center; }
+    .modal h3 { margin:0 0 6px; font-size:18px; color:#f5d0fe; }
+    .modal p { margin:0 0 14px; font-size:13px; color:#cbd5e1; }
+    .modal-btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+    select { background:#182032; color:#e2e8f0; border:1px solid #334155; border-radius:6px; padding:5px 8px; font-size:11.5px; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">RS</div>
+      <div>
+        <h1>RetroSynth Forge</h1>
+        <p>Zero-dependency 8-bit &amp; 16-bit SFX synthesizer + Chiptune Loop Sequencer</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tabSfx">SFX Forge</button>
+      <button class="tab" id="tabSeq">Chiptune Sequencer</button>
+      <span class="badge" id="modeBadge">FREE DEMO</span>
+    </div>
+  </div>
+
+  <!-- TAB 1: SFX FORGE -->
+  <div class="grid" id="viewSfx">
+    <div class="card">
+      <h2>1-Click Presets</h2>
+      <div class="presets" id="presetBtns"></div>
+      <h2 style="margin-top:6px;">Variations</h2>
+      <button class="btn btn-amber" id="btnMutate">Mutate Sound</button>
+      <button class="btn" id="btnRand">Randomize All</button>
+      <h2 style="margin-top:6px;">Presets JSON</h2>
+      <button class="btn" id="btnSaveJson">Save Preset JSON</button>
+      <button class="btn" id="btnLoadJson">Load Preset JSON</button>
+      <input type="file" id="jsonFile" accept=".json" class="hidden" />
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2>Waveform &amp; Live Oscilloscope</h2>
+        <button class="btn btn-cyan" id="btnPlay" style="padding:6px 16px;">â–¶ Play Sound (Space)</button>
+      </div>
+      <canvas id="scope" width="560" height="132"></canvas>
+      <div class="wave-row" id="waveRow"></div>
+      <div class="sliders" id="sliders"></div>
+    </div>
+
+    <div class="card">
+      <h2>Export Audio</h2>
+      <button class="btn btn-green" id="btnWav">â¬‡ Export 44.1 kHz WAV</button>
+      <button class="btn" id="btnBatchZip">â¬‡ 8-Variation Batch ZIP <span class="pro-tag" id="tagBatch">PRO</span></button>
+      <button class="btn" id="btnGodot">â¬‡ Godot 4 Helper (.gd) <span class="pro-tag" id="tagGodot">PRO</span></button>
+      <h2 style="margin-top:8px;">Tips</h2>
+      <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.45;">
+        â€¢ Press <strong>Space</strong> to audition immediately.<br>
+        â€¢ Click <strong>Mutate</strong> to craft crisp variation families for footsteps, hits, and coins.<br>
+        â€¢ Switch to <strong>Chiptune Sequencer</strong> to sketch seamless 16-step RPG loops!
+      </p>
+      <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border);font-size:10.5px;color:var(--muted);">
+        44.1 kHz â€¢ 16-bit PCM â€¢ Zero AI<br>100% offline, runs in any browser
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CHIPTUNE SEQUENCER -->
+  <div class="seq-wrap hidden" id="viewSeq">
+    <div class="seq-top">
+      <button class="btn btn-cyan" id="seqPlay">â–¶ Play Loop</button>
+      <button class="btn" id="seqStop">â–  Stop</button>
+      <label style="font-size:11.5px;color:var(--muted);">BPM <input id="seqBpm" type="range" min="80" max="160" value="124" style="vertical-align:middle;width:100px;accent-color:var(--cyan);"> <span id="seqBpmVal" style="color:#fff;font-family:monospace;">124</span></label>
+      <select id="seqScale">
+        <option value="minor">A Minor</option>
+        <option value="major">C Major</option>
+        <option value="pent">Pentatonic</option>
+        <option value="dorian">D Dorian</option>
+      </select>
+      <select id="seqPreset">
+        <option value="overworld">Pattern: Overworld</option>
+        <option value="dungeon">Pattern: Dungeon</option>
+        <option value="battle">Pattern: Battle</option>
+        <option value="town">Pattern: Town</option>
+      </select>
+      <button class="btn" id="seqClear">Clear</button>
+      <button class="btn btn-green" id="seqExport" style="margin-left:auto;">â¬‡ Export Stereo Loop WAV <span class="pro-tag" id="tagSeq">PRO</span></button>
+    </div>
+    <div class="seq-grid" id="seqGrid"></div>
+    <div style="font-size:11px;color:var(--muted);">Click any step to toggle. Every loop exports sample-exact for seamless Godot 4 <code>LOOP_FORWARD</code> playback.</div>
+  </div>
+
+  <div class="cta-bar" id="ctaBar">
+    <span><strong>Indie Pixel Studio:</strong> Unlock Batch ZIP, Godot 4 exports &amp; Seamless Loop WAV export!</span>
+    <div style="display:flex;gap:6px;">
+      <a class="btn btn-cyan" style="text-decoration:none;padding:5px 10px;" href="https://hiirokishi.itch.io/retrosynth-forge" target="_blank" rel="noopener">Pro Tool ($2.95)</a>
+      <a class="btn btn-flash" style="padding:5px 10px;" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 13 Packs â€” $5.99 (Save 94%!)</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="proModal">
+  <div class="modal">
+    <h3>Unlock RetroSynth Forge Pro</h3>
+    <p id="proMsg">This export feature is included in RetroSynth Forge Pro (offline edition with 8-Variation Batch ZIP, Godot 4 GDScript export &amp; Seamless Stereo Loop WAV export).</p>
+    <div class="modal-btns">
+      <a class="btn btn-cyan" style="text-decoration:none;" href="https://hiirokishi.itch.io/retrosynth-forge" target="_blank" rel="noopener">Get Pro â€” $2.95</a>
+      <a class="btn btn-flash" href="https://itch.io/s/240510/indie-pixel-studio-bundle" target="_blank" rel="noopener">All 13 Packs â€” $5.99 (Save 94%!)</a>
+      <button class="btn" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var IS_DEMO = true;
+  var SR = 44100;
+
+  if (!IS_DEMO) {
+    document.getElementById("modeBadge").textContent = "PRO OFFLINE EDITION";
+    document.getElementById("modeBadge").classList.add("pro");
+    document.getElementById("tagBatch").classList.add("hidden");
+    document.getElementById("tagGodot").classList.add("hidden");
+    document.getElementById("tagSeq").classList.add("hidden");
+    document.getElementById("ctaBar").classList.add("hidden");
+  }
+
+  function openPro(msg) {
+    document.getElementById("proMsg").textContent = msg;
+    document.getElementById("proModal").classList.remove("hidden");
+  }
+  document.getElementById("closeModal").onclick = function () {
+    document.getElementById("proModal").classList.add("hidden");
+  };
+
+  // Tabs
+  var tabSfx = document.getElementById("tabSfx"), tabSeq = document.getElementById("tabSeq");
+  var viewSfx = document.getElementById("viewSfx"), viewSeq = document.getElementById("viewSeq");
+  tabSfx.onclick = function () { tabSfx.classList.add("active"); tabSeq.classList.remove("active"); viewSfx.classList.remove("hidden"); viewSeq.classList.add("hidden"); };
+  tabSeq.onclick = function () { tabSeq.classList.add("active"); tabSfx.classList.remove("active"); viewSeq.classList.remove("hidden"); viewSfx.classList.add("hidden"); };
+
+  // Audio state
+  var actx = null;
+  function getCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx; }
+
+  var WAVES = ["square", "pulse12", "pulse25", "saw", "tri", "sine", "noise"];
+  var p = { wave:"pulse25", freq:520, slide:1.8, attack:0.004, decay:0.18, sustain:0.25, release:0.08, vibRate:0, vibDepth:0, bitcrush:0, lpf:10000, echoDelay:0, echoMix:0, volume:0.75 };
+
+  var SLIDERS = [
+    ["freq", "Base Freq (Hz)", 60, 2200, 1],
+    ["slide", "Pitch Slide", -2.5, 2.5, 0.05],
+    ["attack", "Attack (s)", 0.001, 0.25, 0.001],
+    ["decay", "Decay (s)", 0.02, 0.8, 0.01],
+    ["sustain", "Sustain", 0, 1, 0.02],
+    ["release", "Release (s)", 0.02, 0.8, 0.01],
+    ["vibRate", "Vibrato Hz", 0, 35, 0.5],
+    ["vibDepth", "Vibrato Depth", 0, 0.35, 0.01],
+    ["bitcrush", "Bitcrush", 0, 1, 0.02],
+    ["lpf", "Lowpass (Hz)", 250, 12000, 50],
+    ["echoDelay", "Echo (s)", 0, 0.25, 0.01],
+    ["echoMix", "Echo Mix", 0, 0.7, 0.02]
+  ];
+
+  var PRESETS = {
+    Coin:      { wave:"pulse25", freq:988, slide:0.9, attack:0.002, decay:0.07, sustain:0.55, release:0.14, vibRate:0, vibDepth:0, bitcrush:0, lpf:10000, echoDelay:0.07, echoMix:0.22 },
+    Jump:      { wave:"pulse25", freq:220, slide:1.8, attack:0.004, decay:0.16, sustain:0.25, release:0.06, vibRate:0, vibDepth:0, bitcrush:0, lpf:10000, echoDelay:0, echoMix:0 },
+    Laser:     { wave:"pulse12", freq:1650, slide:-2.1, attack:0.002, decay:0.18, sustain:0.15, release:0.05, vibRate:12, vibDepth:0.05, bitcrush:0, lpf:8000, echoDelay:0.05, echoMix:0.18 },
+    Explosion: { wave:"noise", freq:210, slide:-1.6, attack:0.002, decay:0.42, sustain:0.22, release:0.25, vibRate:0, vibDepth:0, bitcrush:0.55, lpf:1600, echoDelay:0, echoMix:0 },
+    PowerUp:   { wave:"pulse12", freq:280, slide:2.1, attack:0.005, decay:0.28, sustain:0.6, release:0.14, vibRate:18, vibDepth:0.08, bitcrush:0, lpf:10000, echoDelay:0.08, echoMix:0.2 },
+    Hit:       { wave:"saw", freq:340, slide:-1.9, attack:0.001, decay:0.11, sustain:0.1, release:0.04, vibRate:0, vibDepth:0, bitcrush:0.45, lpf:2600, echoDelay:0, echoMix:0 },
+    Magic:     { wave:"tri", freq:460, slide:1.3, attack:0.03, decay:0.26, sustain:0.5, release:0.22, vibRate:9, vibDepth:0.09, bitcrush:0, lpf:6500, echoDelay:0.09, echoMix:0.38 },
+    Slash:     { wave:"noise", freq:1200, slide:-1.4, attack:0.006, decay:0.14, sustain:0.1, release:0.05, vibRate:0, vibDepth:0, bitcrush:0.15, lpf:4200, echoDelay:0, echoMix:0 },
+    Click:     { wave:"pulse25", freq:1180, slide:-0.8, attack:0.001, decay:0.045, sustain:0.05, release:0.025, vibRate:0, vibDepth:0, bitcrush:0, lpf:9000, echoDelay:0, echoMix:0 },
+    LevelUp:   { wave:"pulse25", freq:440, slide:1.5, attack:0.005, decay:0.22, sustain:0.65, release:0.2, vibRate:7, vibDepth:0.04, bitcrush:0, lpf:10000, echoDelay:0.09, echoMix:0.3 },
+    Teleport:  { wave:"tri", freq:190, slide:2.3, attack:0.015, decay:0.25, sustain:0.4, release:0.16, vibRate:24, vibDepth:0.18, bitcrush:0.1, lpf:9000, echoDelay:0.06, echoMix:0.35 },
+    BossRoar:  { wave:"saw", freq:135, slide:-0.8, attack:0.05, decay:0.45, sustain:0.5, release:0.28, vibRate:14, vibDepth:0.16, bitcrush:0.35, lpf:950, echoDelay:0.1, echoMix:0.2 }
+  };
+
+  function synthPCM(params, seedOffset) {
+    var dur = Math.min(2.2, Math.max(0.06, params.attack + params.decay + params.release + (params.echoMix > 0 ? params.echoDelay * 2.5 : 0)));
+    var coreN = Math.max(64, Math.floor((params.attack + params.decay + params.release) * SR));
+    var n = Math.max(coreN, Math.floor(dur * SR));
+    var out = new Float32Array(n);
+    var phase = 0, lpAcc = 0, holdVal = 0;
+    var rc = 1 / (2 * Math.PI * Math.max(80, Math.min(SR * 0.45, params.lpf)));
+    var alpha = (1 / SR) / (rc + 1 / SR);
+    var ds = params.bitcrush > 0 ? Math.max(1, Math.floor(1 + params.bitcrush * 10)) : 1;
+    var levels = params.bitcrush > 0 ? Math.max(3, Math.floor(24 * (1 - params.bitcrush * 0.85))) : 0;
+    var sRand = (seedOffset || 1) * 9301 + 49297;
+    function rnd() { sRand = (sRand * 9301 + 49297) % 233280; return (sRand / 233280) * 2 - 1; }
+
+    var aN = Math.max(1, Math.floor(params.attack * SR));
+    var dN = Math.max(1, Math.floor(params.decay * SR));
+    var rN = Math.max(1, Math.floor(params.release * SR));
+
+    for (var i = 0; i < coreN; i++) {
+      var u = i / coreN;
+      var env = 0;
+      if (i < aN) env = i / aN;
+      else if (i < aN + dN) env = 1 - (1 - params.sustain) * ((i - aN) / dN);
+      else env = params.sustain * Math.max(0, 1 - (i - aN - dN) / rN);
+
+      var t = i / SR;
+      var f = params.freq * Math.pow(2, params.slide * u);
+      if (params.vibRate > 0 && params.vibDepth > 0) f *= (1 + params.vibDepth * Math.sin(2 * Math.PI * params.vibRate * t));
+      f = Math.max(25, Math.min(12000, f));
+      phase = (phase + f / SR) % 1;
+
+      var s = 0;
+      if (params.wave === "square") s = phase < 0.5 ? 1 : -1;
+      else if (params.wave === "pulse12") s = phase < 0.125 ? 1 : -1;
+      else if (params.wave === "pulse25") s = phase < 0.25 ? 1 : -1;
+      else if (params.wave === "saw") s = phase * 2 - 1;
+      else if (params.wave === "tri") s = 2 * Math.abs(2 * phase - 1) - 1;
+      else if (params.wave === "sine") s = Math.sin(2 * Math.PI * phase);
+      else { if (i % Math.max(1, Math.floor(SR / Math.max(200, f * 2))) === 0) holdVal = rnd(); s = holdVal; }
+
+      if (levels > 0) { if (i % ds === 0) holdVal = Math.round(s * levels) / levels; s = holdVal; }
+      lpAcc += alpha * (s - lpAcc);
+      out[i] = lpAcc * env * params.volume;
+    }
+
+    if (params.echoMix > 0 && params.echoDelay > 0.01) {
+      var dSamp = Math.max(1, Math.floor(params.echoDelay * SR));
+      for (var j = dSamp; j < n; j++) out[j] += out[j - dSamp] * params.echoMix;
+    }
+
+    var peak = 0;
+    for (var k = 0; k < n; k++) { var av = Math.abs(out[k]); if (av > peak) peak = av; }
+    if (peak > 1e-5) { var sc = 0.84 / peak; for (var m = 0; m < n; m++) out[m] *= sc; }
+    return out;
+  }
+
+  function drawScope(pcm) {
+    var cv = document.getElementById("scope"), g = cv.getContext("2d");
+    var w = cv.width, h = cv.height;
+    g.fillStyle = "#070a10"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#19243a"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    g.strokeStyle = "#38bdf8"; g.lineWidth = 2; g.beginPath();
+    var step = Math.max(1, Math.floor(pcm.length / w));
+    for (var x = 0; x < w; x++) {
+      var v = pcm[Math.min(pcm.length - 1, x * step)];
+      var y = h / 2 - v * (h * 0.43);
+      if (x === 0) g.moveTo(0, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+    g.fillStyle = "#94a3b8"; g.font = "bold 10.5px monospace";
+    g.fillText((pcm.length / SR).toFixed(2) + "s  â€¢  44.1 kHz 16-bit WAV  â€¢  " + p.wave, 10, 15);
+  }
+
+  function playCurrent() {
+    var c = getCtx();
+    var pcm = synthPCM(p, Math.floor(Math.random() * 1000));
+    drawScope(pcm);
+    var buf = c.createBuffer(1, pcm.length, SR);
+    buf.copyToChannel(pcm, 0);
+    var src = c.createBufferSource(); src.buffer = buf;
+    src.connect(c.destination); src.start();
+  }
+
+  function encodeWav(channels, sr) {
+    var ch = channels.length, len = channels[0].length;
+    var buf = new ArrayBuffer(44 + len * ch * 2), dv = new DataView(buf);
+    function ws(o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); }
+    ws(0, "RIFF"); dv.setUint32(4, 36 + len * ch * 2, true); ws(8, "WAVE");
+    ws(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+    dv.setUint16(22, ch, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * ch * 2, true);
+    dv.setUint16(32, ch * 2, true); dv.setUint16(34, 16, true);
+    ws(36, "data"); dv.setUint32(40, len * ch * 2, true);
+    var off = 44;
+    for (var i = 0; i < len; i++) {
+      for (var c = 0; c < ch; c++) {
+        var v = Math.max(-1, Math.min(1, channels[c][i]));
+        dv.setInt16(off, v < 0 ? v * 32768 : v * 32767, true);
+        off += 2;
+      }
+    }
+    return new Uint8Array(buf);
+  }
+
+  function downloadBlob(bytes, name, mime) {
+    var blob = new Blob([bytes], { type: mime || "application/octet-stream" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // Minimal pure-JS store ZIP encoder for 8-variation batch export
+  function crc32(bytes) {
+    var c = -1;
+    for (var i = 0; i < bytes.length; i++) {
+      c ^= bytes[i];
+      for (var k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+    return (c ^ -1) >>> 0;
+  }
+  function makeZip(files) {
+    var parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var nb = new TextEncoder().encode(f.name), db = f.data, cr = crc32(db);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(8, 0, true);
+      lh.setUint32(14, cr, true); lh.setUint32(18, db.length, true); lh.setUint32(22, db.length, true); lh.setUint16(26, nb.length, true);
+      parts.push(new Uint8Array(lh.buffer), nb, db);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint32(16, cr, true); ch.setUint32(20, db.length, true); ch.setUint32(24, db.length, true);
+      ch.setUint16(28, nb.length, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), nb);
+      offset += 30 + nb.length + db.length;
+    });
+    var cSize = central.reduce(function (a, b) { return a + b.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cSize, true); end.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: "application/zip" });
+  }
+
+  // UI builders
+  var presetBtns = document.getElementById("presetBtns");
+  Object.keys(PRESETS).forEach(function (name) {
+    var b = document.createElement("button"); b.className = "btn"; b.textContent = name;
+    b.onclick = function () { Object.assign(p, PRESETS[name]); syncUI(); playCurrent(); };
+    presetBtns.appendChild(b);
+  });
+
+  var waveRow = document.getElementById("waveRow");
+  var waveEls = {};
+  WAVES.forEach(function (w) {
+    var b = document.createElement("button"); b.className = "wbtn"; b.textContent = w;
+    b.onclick = function () { p.wave = w; syncUI(); playCurrent(); };
+    waveRow.appendChild(b); waveEls[w] = b;
+  });
+
+  var slidersEl = document.getElementById("sliders");
+  var slEls = {};
+  SLIDERS.forEach(function (cfg) {
+    var k = cfg[0], lbl = cfg[1], mn = cfg[2], mx = cfg[3], st = cfg[4];
+    var wrap = document.createElement("div"); wrap.className = "sl";
+    wrap.innerHTML = '<div class="sl-top"><span>' + lbl + '</span><span id="v_' + k + '"></span></div>' +
+                     '<input id="s_' + k + '" type="range" min="' + mn + '" max="' + mx + '" step="' + st + '">';
+    slidersEl.appendChild(wrap);
+    var inp = wrap.querySelector("input");
+    inp.oninput = function () { p[k] = parseFloat(inp.value); document.getElementById("v_" + k).textContent = p[k]; drawScope(synthPCM(p, 1)); };
+    inp.onchange = playCurrent;
+    slEls[k] = inp;
+  });
+
+  function syncUI() {
+    WAVES.forEach(function (w) { waveEls[w].classList.toggle("active", p.wave === w); });
+    SLIDERS.forEach(function (cfg) { var k = cfg[0]; slEls[k].value = p[k]; document.getElementById("v_" + k).textContent = (Math.round(p[k] * 1000) / 1000); });
+    drawScope(synthPCM(p, 1));
+  }
+
+  document.getElementById("btnPlay").onclick = playCurrent;
+  document.getElementById("btnMutate").onclick = function () {
+    SLIDERS.forEach(function (cfg) {
+      var k = cfg[0], span = cfg[3] - cfg[2];
+      p[k] = Math.max(cfg[2], Math.min(cfg[3], p[k] + (Math.random() - 0.5) * span * 0.14));
+      p[k] = Math.round(p[k] / cfg[4]) * cfg[4];
+    });
+    syncUI(); playCurrent();
+  };
+  document.getElementById("btnRand").onclick = function () {
+    p.wave = WAVES[Math.floor(Math.random() * WAVES.length)];
+    p.freq = Math.round(120 + Math.random() * 1400);
+    p.slide = Math.round((Math.random() * 4 - 2) * 20) / 20;
+    p.attack = Math.round(Math.random() * 0.06 * 1000) / 1000;
+    p.decay = Math.round((0.06 + Math.random() * 0.38) * 100) / 100;
+    p.sustain = Math.round(Math.random() * 0.7 * 50) / 50;
+    p.release = Math.round((0.05 + Math.random() * 0.25) * 100) / 100;
+    p.vibRate = Math.random() > 0.6 ? Math.round(Math.random() * 25) : 0;
+    p.vibDepth = p.vibRate > 0 ? Math.round(Math.random() * 0.2 * 100) / 100 : 0;
+    p.bitcrush = Math.random() > 0.65 ? Math.round(Math.random() * 0.6 * 50) / 50 : 0;
+    p.lpf = Math.round(1200 + Math.random() * 10000);
+    syncUI(); playCurrent();
+  };
+  document.getElementById("btnWav").onclick = function () { downloadBlob(encodeWav([synthPCM(p, 1)], SR), "retrosynth_sfx.wav", "audio/wav"); };
+  document.getElementById("btnBatchZip").onclick = function () {
+    if (IS_DEMO) return openPro("8-Variation Batch ZIP export generates 8 pitch/timing-varied 44.1 kHz WAV files in one click inside RetroSynth Forge Pro.");
+    var files = [];
+    for (var i = 0; i < 8; i++) {
+      var vp = Object.assign({}, p, { freq: p.freq * (0.9 + i * 0.03), decay: Math.max(0.03, p.decay * (0.88 + Math.random() * 0.24)) });
+      files.push({ name: "retrosynth_var_" + (i + 1) + ".wav", data: encodeWav([synthPCM(vp, i + 2)], SR) });
+    }
+    var z = makeZip(files);
+    var a = document.createElement("a"); a.href = URL.createObjectURL(z); a.download = "retrosynth_8_variations.zip"; document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.getElementById("btnGodot").onclick = function () {
+    if (IS_DEMO) return openPro("1-click Godot 4 pooled pitch-jitter AudioStreamPlayer helper export is included in RetroSynth Forge Pro.");
+    var gd = "extends Node\n# Generated by RetroSynth Forge Pro\n@export var pool_size: int = 10\nvar _p: Array[AudioStreamPlayer] = []\nvar _i := 0\nfunc _ready():\n\tfor k in pool_size:\n\t\tvar a := AudioStreamPlayer.new()\n\t\tadd_child(a)\n\t\t_p.append(a)\nfunc play_sfx(stream: AudioStream, jitter := 0.06):\n\tvar a := _p[_i]; _i = (_i + 1) % _p.size()\n\ta.stream = stream; a.pitch_scale = maxf(0.25, 1.0 + randf_range(-jitter, jitter)); a.play()\n";
+    downloadBlob(new TextEncoder().encode(gd), "retrosynth_player.gd", "text/plain");
+  };
+  document.getElementById("btnSaveJson").onclick = function () { downloadBlob(new TextEncoder().encode(JSON.stringify(p, null, 2)), "retrosynth_preset.json", "application/json"); };
+  document.getElementById("btnLoadJson").onclick = function () { document.getElementById("jsonFile").click(); };
+  document.getElementById("jsonFile").onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function () { try { Object.assign(p, JSON.parse(r.result)); syncUI(); playCurrent(); } catch (err) {} }; r.readAsText(f);
+  };
+  document.addEventListener("keydown", function (e) { if (e.code === "Space" && !viewSfx.classList.contains("hidden")) { e.preventDefault(); playCurrent(); } });
+
+  // TAB 2: CHIPTUNE SEQUENCER
+  var SCALES = { minor:[220,247,262,294,330,349,392,440], major:[262,294,330,349,392,440,494,523], pent:[262,294,330,392,440,523,587,659], dorian:[294,330,349,392,440,494,523,587] };
+  var CH_NAMES = ["Lead", "Arp", "NES Bass", "Drums"];
+  var CH_COLS = ["#38bdf8", "#c084fc", "#10b981", "#f59e0b"];
+  var grid = [
+    [1,0,1,0, 1,1,0,0, 1,0,1,0, 1,0,0,1],
+    [1,1,1,1, 0,1,0,1, 1,1,0,1, 1,0,1,0],
+    [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+    [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,0]
+  ];
+  var SEQ_PATTERNS = {
+    overworld: [[1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,1],[1,1,1,1,0,1,0,1,1,1,0,1,1,0,1,0],[1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0]],
+    dungeon:   [[1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0],[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],[1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0],[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0]],
+    battle:    [[1,1,0,1,1,0,1,1,1,0,1,1,1,1,0,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[1,0,1,1,1,0,1,0,1,0,1,1,1,1,1,0]],
+    town:      [[1,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0],[0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0],[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0]]
+  };
+  var seqEls = [[],[],[],[]], seqTimer = null, seqStep = 0;
+  var seqGrid = document.getElementById("seqGrid");
+  CH_NAMES.forEach(function (nm, r) {
+    var row = document.createElement("div"); row.className = "seq-row";
+    var lb = document.createElement("div"); lb.className = "seq-label"; lb.style.color = CH_COLS[r]; lb.textContent = nm;
+    row.appendChild(lb);
+    for (var c = 0; c < 16; c++) {
+      (function (rr, cc) {
+        var b = document.createElement("button"); b.className = "step" + (cc % 4 === 0 ? " beat" : "") + (grid[rr][cc] ? " on" : "");
+        b.style.setProperty("--c", CH_COLS[rr]);
+        b.onclick = function () { grid[rr][cc] = grid[rr][cc] ? 0 : 1; b.classList.toggle("on", !!grid[rr][cc]); };
+        row.appendChild(b); seqEls[rr].push(b);
+      })(r, c);
+    }
+    seqGrid.appendChild(row);
+  });
+
+  function refreshSeqUI() {
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 16; c++) seqEls[r][c].classList.toggle("on", !!grid[r][c]);
+  }
+  function seqStop() {
+    if (seqTimer) { clearInterval(seqTimer); seqTimer = null; }
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 16; c++) seqEls[r][c].classList.remove("now");
+  }
+  function seqTone(ctx, type, f, dur, amp) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(amp, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  document.getElementById("seqPlay").onclick = function () {
+    seqStop(); var ctx = getCtx(); seqStep = 0;
+    var bpm = parseInt(document.getElementById("seqBpm").value, 10);
+    var ms = (60000 / bpm) / 2;
+    function tick() {
+      var sc = SCALES[document.getElementById("seqScale").value];
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 16; c++) seqEls[r][c].classList.toggle("now", c === seqStep);
+      if (grid[0][seqStep]) seqTone(ctx, "square", sc[(seqStep * 3) % sc.length] * 2, ms / 1000 * 0.85, 0.12);
+      if (grid[1][seqStep]) seqTone(ctx, "triangle", sc[(seqStep * 2 + 2) % sc.length], ms / 1000 * 0.65, 0.08);
+      if (grid[2][seqStep]) seqTone(ctx, "triangle", sc[Math.floor(seqStep / 4) % 4] * 0.5, ms / 1000 * 1.4, 0.22);
+      if (grid[3][seqStep]) seqTone(ctx, "sawtooth", seqStep % 2 === 0 ? 95 : 190, 0.06, 0.12);
+      seqStep = (seqStep + 1) % 16;
+    }
+    tick(); seqTimer = setInterval(tick, ms);
+  };
+  document.getElementById("seqStop").onclick = seqStop;
+  document.getElementById("seqBpm").oninput = function (e) { document.getElementById("seqBpmVal").textContent = e.target.value; };
+  document.getElementById("seqPreset").onchange = function (e) { grid = SEQ_PATTERNS[e.target.value].map(function (r) { return r.slice(); }); refreshSeqUI(); };
+  document.getElementById("seqClear").onclick = function () { grid = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]; refreshSeqUI(); };
+  document.getElementById("seqExport").onclick = function () {
+    if (IS_DEMO) return openPro("Seamless stereo 44.1 kHz WAV loop export from the Chiptune Sequencer is included in RetroSynth Forge Pro.");
+    var bpm = parseInt(document.getElementById("seqBpm").value, 10);
+    var sc = SCALES[document.getElementById("seqScale").value];
+    var stepS = (60 / bpm) / 2, stepN = Math.floor(stepS * SR), totalN = stepN * 16;
+    var L = new Float32Array(totalN), R = new Float32Array(totalN);
+    for (var s = 0; s < 16; s++) {
+      var st = s * stepN;
+      for (var i = 0; i < stepN; i++) {
+        var idx = st + i, t = i / SR, env = Math.exp(-t * 8);
+        if (grid[0][s]) { var f0 = sc[(s * 3) % sc.length] * 2; var v0 = (((t * f0) % 1) < 0.25 ? 1 : -1) * env * 0.22; L[idx] += v0 * 0.8; R[idx] += v0 * 0.55; }
+        if (grid[1][s]) { var f1 = sc[(s * 2 + 2) % sc.length]; var v1 = (2 * Math.abs(2 * ((t * f1) % 1) - 1) - 1) * env * 0.16; L[idx] += v1 * 0.45; R[idx] += v1 * 0.85; }
+        if (grid[2][s]) { var f2 = sc[Math.floor(s / 4) % 4] * 0.5; var v2 = (2 * Math.abs(2 * ((t * f2) % 1) - 1) - 1) * Math.exp(-t * 4) * 0.34; L[idx] += v2; R[idx] += v2; }
+        if (grid[3][s]) { var v3 = (Math.sin(2 * Math.PI * (s % 2 === 0 ? 110 * Math.exp(-t * 18) : 220) * t)) * Math.exp(-t * 28) * 0.28; L[idx] += v3; R[idx] += v3; }
+      }
+    }
+    var pk = 0; for (var k = 0; k < totalN; k++) pk = Math.max(pk, Math.abs(L[k]), Math.abs(R[k]));
+    if (pk > 1e-5) { var sck = 0.84 / pk; for (var m = 0; m < totalN; m++) { L[m] *= sck; R[m] *= sck; } }
+    downloadBlob(encodeWav([L, R], SR), "retrosynth_loop_" + bpm + "bpm.wav", "audio/wav");
+  };
+
+  syncUI();
+})();
+</script>
+</body>
+</html>
+
